@@ -25,7 +25,7 @@ const INTERNAL_LINKS = [
   ['/minha-conta', 'Minha conta'],
 ]
 
-const blank: Draft = { eyebrow: '', title: '', highlight: '', subtitle: '', art: 'lab', imageUrl: undefined, primaryText: 'Confira nossos exames', primaryLink: '/exames', secondaryText: 'Conheça o laboratório', secondaryLink: '/sobre', active: true }
+const blank: Draft = { eyebrow: '', title: '', highlight: '', subtitle: '', art: 'lab', imageUrl: undefined, primaryText: 'Confira nossos exames', primaryLink: '/exames', secondaryText: '', secondaryLink: '', active: true }
 
 export default function AdminBanners() {
   const banners = useStore((s) => s.banners)
@@ -141,8 +141,6 @@ function BannerForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNew
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label="Texto do botão principal" name="primaryText" value={d.primaryText} onChange={(e) => set('primaryText', e.target.value)} />
             <Input label="Link do botão principal" name="primaryLink" value={d.primaryLink} onChange={(e) => set('primaryLink', e.target.value)} list="internal-links" />
-            <Input label="Texto do botão secundário" name="secondaryText" value={d.secondaryText} onChange={(e) => set('secondaryText', e.target.value)} />
-            <Input label="Link do botão secundário" name="secondaryLink" value={d.secondaryLink} onChange={(e) => set('secondaryLink', e.target.value)} list="internal-links" />
           </div>
           <datalist id="internal-links">
             {INTERNAL_LINKS.map(([v, l]) => (
@@ -173,7 +171,6 @@ function BannerForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNew
             <p className="mt-3 text-sm text-ink-600">{d.subtitle || 'Subtítulo do banner.'}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               {d.primaryText && <span className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white">{d.primaryText}</span>}
-              {d.secondaryText && <span className="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-ink-900 ring-1 ring-ink-200">{d.secondaryText}</span>}
             </div>
             <div className="mx-auto mt-6 max-w-[300px]">
               <HeroArt banner={{ ...d, id: 'preview', order: 0 }} />

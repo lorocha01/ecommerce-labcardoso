@@ -62,11 +62,6 @@ export function Hero() {
                     {current.primaryText} <ArrowRight className="arrow h-4 w-4" />
                   </Link>
                 ))}
-              {current.secondaryText && (
-                <Link to={current.secondaryLink || '/sobre'} className={buttonClass('secondary', 'lg')}>
-                  {current.secondaryText}
-                </Link>
-              )}
             </motion.div>
             <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 flex flex-wrap gap-x-6 sm:mt-10 gap-y-3 text-[13px] font-medium text-ink-600">
               <li className="inline-flex items-center gap-2">
