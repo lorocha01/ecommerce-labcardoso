@@ -123,19 +123,33 @@ export function Header() {
               <button type="button" onClick={() => setSearchOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl text-ink-800 hover:bg-ink-100 lg:hidden" aria-label="Buscar exames">
                 <Search className="h-[22px] w-[22px]" strokeWidth={1.8} />
               </button>
-              {/* Acesso destacado aos resultados (o WhatsApp segue no botão flutuante) */}
-              <NavLink
-                to={RESULTS_PATH}
-                className={({ isActive }) =>
-                  cn(
-                    'hidden h-11 items-center gap-2 rounded-xl px-3.5 text-[13.5px] font-semibold ring-1 ring-inset transition-all duration-200 active:scale-[0.97] lg:inline-flex',
-                    isActive ? 'bg-brand-600 text-white ring-brand-600 shadow-brand' : 'bg-brand-50 text-brand-700 ring-brand-100 hover:bg-brand-600 hover:text-white hover:shadow-brand hover:ring-brand-600',
-                  )
-                }
-              >
-                <FileCheck2 className="h-[18px] w-[18px]" strokeWidth={2} />
-                Resultados de Exames
-              </NavLink>
+              {/* Atalhos principais no topo (no celular eles ficam na faixa abaixo do logo) */}
+              <div className="mr-2 hidden items-center gap-2.5 lg:flex">
+                <NavLink
+                  to={SHOP_PATH}
+                  className={({ isActive }) =>
+                    cn(
+                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold text-white shadow-brand transition-all duration-200 active:scale-[0.97]',
+                      isActive ? 'bg-brand-700' : 'bg-brand-600 hover:bg-brand-700',
+                    )
+                  }
+                >
+                  <ShoppingCart className="h-[18px] w-[18px]" strokeWidth={2} />
+                  Comprar Exames
+                </NavLink>
+                <NavLink
+                  to={RESULTS_PATH}
+                  className={({ isActive }) =>
+                    cn(
+                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold ring-1 ring-inset transition-all duration-200 active:scale-[0.97]',
+                      isActive ? 'bg-brand-600 text-white ring-brand-600 shadow-brand' : 'bg-brand-50 text-brand-700 ring-brand-100 hover:bg-brand-600 hover:text-white hover:shadow-brand hover:ring-brand-600',
+                    )
+                  }
+                >
+                  <FileCheck2 className="h-[18px] w-[18px]" strokeWidth={2} />
+                  Resultados de Exames
+                </NavLink>
+              </div>
               <Link to="/minha-conta" className="hidden h-11 items-center gap-2.5 rounded-xl px-3 text-ink-800 transition hover:bg-ink-100 md:inline-flex">
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-ink-100 text-ink-700">
                   {user ? <span className="text-xs font-bold">{user.name.charAt(0)}</span> : <User className="h-4 w-4" />}
