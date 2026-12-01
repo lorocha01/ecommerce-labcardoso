@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, FileCheck2, Heart, Menu, Phone, Search, ShoppingBag, ShoppingCart, User, X } from 'lucide-react'
+import { FileCheck2, Menu, Phone, Search, ShoppingBag, ShoppingCart, User, X } from 'lucide-react'
 import { useStore } from '@/store'
-import { useCart, useCurrentUser, usePublicCategories } from '@/store/hooks'
+import { useCart, useCurrentUser } from '@/store/hooks'
 import { Logo } from '@/components/ui/Logo'
-import { DynamicIcon } from '@/components/ui/Icon'
-import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
-import { cn, telLink, whatsappLink } from '@/lib/utils'
-import { RESULTS_PATH, SHOP_PATH, checkupsFirst, shopCategoryName, shopUrl } from '@/lib/routes'
+import { cn, telLink } from '@/lib/utils'
+import { RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
 import { SearchBox } from './SearchBox'
 
 type NavItem = { to: string; label: string; end?: boolean; highlight?: boolean }
@@ -69,8 +67,6 @@ function CartLink({ className }: { className?: string }) {
 
 export function Header() {
   const settings = useStore((s) => s.settings)
-  const user = useCurrentUser()
-  const favCount = useStore((s) => s.favorites.length)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -123,8 +119,8 @@ export function Header() {
               <button type="button" onClick={() => setSearchOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl text-ink-800 hover:bg-ink-100 lg:hidden" aria-label="Buscar exames">
                 <Search className="h-[22px] w-[22px]" strokeWidth={1.8} />
               </button>
-              {/* Atalhos principais no topo (no celular eles ficam na faixa abaixo do logo) */}
-              <div className="mr-2 hidden items-center gap-2.5 lg:flex">
+              {/* Atalhos principais no topo (no celular eles ficam no banner da página inicial) */}
+              <div className="hidden items-center gap-2.5 lg:flex">
                 <NavLink
                   to={SHOP_PATH}
                   className={({ isActive }) =>
@@ -141,8 +137,8 @@ export function Header() {
                   to={RESULTS_PATH}
                   className={({ isActive }) =>
                     cn(
-                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold ring-1 ring-inset transition-all duration-200 active:scale-[0.97]',
-                      isActive ? 'bg-brand-600 text-white ring-brand-600 shadow-brand' : 'bg-brand-50 text-brand-700 ring-brand-100 hover:bg-brand-600 hover:text-white hover:shadow-brand hover:ring-brand-600',
+                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold text-white shadow-brand transition-all duration-200 active:scale-[0.97]',
+                      isActive ? 'bg-brand-700' : 'bg-brand-600 hover:bg-brand-700',
                     )
                   }
                 >
@@ -150,25 +146,10 @@ export function Header() {
                   Resultados de Exames
                 </NavLink>
               </div>
-              <Link to="/minha-conta" className="hidden h-11 items-center gap-2.5 rounded-xl px-3 text-ink-800 transition hover:bg-ink-100 md:inline-flex">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-ink-100 text-ink-700">
-                  {user ? <span className="text-xs font-bold">{user.name.charAt(0)}</span> : <User className="h-4 w-4" />}
-                </span>
-                <span className="text-left leading-tight">
-                  <span className="block text-[11px] text-ink-500">{user ? 'Olá,' : 'Entre ou cadastre-se'}</span>
-                  <span className="block text-[13px] font-semibold">{user ? user.name.split(' ')[0] : 'Minha conta'}</span>
-                </span>
-              </Link>
-              <Link to="/favoritos" className="relative hidden h-11 w-11 place-items-center rounded-xl text-ink-800 transition hover:bg-ink-100 sm:grid" aria-label="Favoritos">
-                <Heart className="h-[22px] w-[22px]" strokeWidth={1.8} />
-                {favCount > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-brand-600 ring-2 ring-white" />}
-              </Link>
-              <CartLink />
+              <CartLink className="lg:hidden" />
             </div>
           </div>
         </div>
-
-        <QuickActions />
 
         <nav className="relative hidden border-t border-ink-100/80 lg:block" aria-label="Principal">
           <div className="container flex h-12 items-center justify-between">
@@ -235,29 +216,8 @@ export function Header() {
   )
 }
 
-/** Atalhos fixos no celular: ficam visíveis no topo, inclusive com o menu aberto. */
-function QuickActions() {
-  const base = 'flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[12.5px] font-semibold tracking-[-0.01em] transition active:scale-[0.97] min-[390px]:text-[13.5px]'
-  return (
-    <div className="border-t border-ink-100/80 lg:hidden">
-      <div className="container grid grid-cols-2 gap-2.5 py-2.5">
-        <NavLink to={SHOP_PATH} className={({ isActive }) => cn(base, 'bg-brand-600 text-white shadow-brand hover:bg-brand-700', isActive && 'bg-brand-700')}>
-          <ShoppingCart className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
-          Comprar Exames
-        </NavLink>
-        <NavLink to={RESULTS_PATH} className={({ isActive }) => cn(base, 'ring-1 ring-inset', isActive ? 'bg-brand-600 text-white ring-brand-600' : 'bg-brand-50 text-brand-700 ring-brand-100 hover:bg-brand-100')}>
-          <FileCheck2 className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
-          Resultados de Exames
-        </NavLink>
-      </div>
-    </div>
-  )
-}
-
-/** Menu do celular: abre logo abaixo dos atalhos, que continuam à mostra. */
+/** Menu do celular: abre logo abaixo do topo. */
 function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClose: () => void }) {
-  const settings = useStore((s) => s.settings)
-  const categories = usePublicCategories()
   const user = useCurrentUser()
   const itemClass = ({ isActive }: { isActive: boolean }) => cn('flex h-12 items-center rounded-xl px-3 text-[15px] font-semibold', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-800 hover:bg-ink-50')
   return (
@@ -284,24 +244,11 @@ function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClos
               </span>
             </Link>
             <nav className="space-y-0.5">
-              {NAV.map((n) =>
-                n.highlight ? (
-                  <NavLink key={n.to} to={n.to} onClick={onClose} className="my-1.5 flex items-center gap-3 rounded-2xl bg-[#1F0C0D] p-3 text-white">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-brand">
-                      <FileCheck2 className="h-5 w-5" strokeWidth={1.8} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold">{n.label}</span>
-                      <span className="block text-xs text-brand-100/70">Consulta rápida e segura</span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 text-peach-200" />
-                  </NavLink>
-                ) : (
-                  <NavLink key={n.to} to={n.to} end={n.end} onClick={onClose} className={itemClass}>
-                    {n.label}
-                  </NavLink>
-                ),
-              )}
+              {NAV.filter((n) => !n.highlight).map((n) => (
+                <NavLink key={n.to} to={n.to} end={n.end} onClick={onClose} className={itemClass}>
+                  {n.label}
+                </NavLink>
+              ))}
               <NavLink to="/pedidos" onClick={onClose} className={itemClass}>
                 Meus pedidos
               </NavLink>
@@ -309,23 +256,6 @@ function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClos
                 Favoritos
               </NavLink>
             </nav>
-            <p className="mb-2 mt-6 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-400">Comprar por categoria</p>
-            <div className="grid grid-cols-2 gap-2">
-              {checkupsFirst(categories).map((c) => (
-                <Link key={c.id} to={shopUrl(c.slug)} onClick={onClose} className="flex items-center gap-2 rounded-xl bg-ink-50 p-2.5 text-[13px] font-medium text-ink-800">
-                  <DynamicIcon name={c.icon} className="h-4 w-4 shrink-0 text-brand-600" />
-                  <span className="truncate">{shopCategoryName(c)}</span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-6 space-y-2 border-t border-ink-100 pt-5">
-              <a href={whatsappLink(settings.whatsapp, 'Olá! Gostaria de informações sobre exames.')} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] font-semibold text-white">
-                <WhatsAppIcon className="h-5 w-5" /> Falar no WhatsApp
-              </a>
-              <a href={telLink(settings.phone)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink-100 font-semibold text-ink-800">
-                <Phone className="h-4 w-4" /> {settings.phone}
-              </a>
-            </div>
           </div>
         </motion.div>
       )}

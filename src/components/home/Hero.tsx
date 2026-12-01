@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ChevronLeft, ChevronRight, HeartPulse, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, HeartPulse, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react'
 import { useStore } from '@/store'
 import { buttonClass } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
+import { RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
 import { HeroArt } from './HeroArt'
 
 const DURATION = 8000
+const SHORTCUT = 'flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[12.5px] font-semibold tracking-[-0.01em] text-white shadow-brand transition active:scale-[0.97] min-[390px]:text-[13.5px]'
 
 export function Hero() {
   const allBanners = useStore((s) => s.banners)
@@ -63,7 +65,18 @@ export function Hero() {
                   </Link>
                 ))}
             </motion.div>
-            <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 flex flex-wrap gap-x-6 sm:mt-10 gap-y-3 text-[13px] font-medium text-ink-600">
+            {/* Celular: atalhos para comprar e ver resultados no lugar dos selos */}
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-4 grid grid-cols-2 gap-2.5 lg:hidden">
+              <Link to={SHOP_PATH} className={cn(SHORTCUT, 'bg-brand-600 hover:bg-brand-700')}>
+                <ShoppingCart className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
+                Comprar Exames
+              </Link>
+              <Link to={RESULTS_PATH} className={cn(SHORTCUT, 'bg-brand-600 hover:bg-brand-700')}>
+                <FileCheck2 className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
+                Resultados de Exames
+              </Link>
+            </motion.div>
+<motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 hidden flex-wrap gap-x-6 sm:mt-10 gap-y-3 text-[13px] lg:flex font-medium text-ink-600">
               <li className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-brand-600" /> Compra 100% simulada e segura
               </li>
