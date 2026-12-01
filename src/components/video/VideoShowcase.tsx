@@ -184,7 +184,10 @@ export function InlineVideoFeature({ placement, label, tone = 'glass', className
   return (
     <>
       <div className={cn('group flex items-center gap-4 rounded-3xl p-3 pr-5 transition', tone === 'glass' ? 'bg-white/85 shadow-soft ring-1 ring-white backdrop-blur hover:shadow-card' : 'bg-canvas ring-1 ring-inset ring-ink-100 hover:bg-peach-50 hover:ring-peach-200', className)}>
-        <VideoCard video={first} onOpen={() => setOpen(0)} size="sm" className="w-[84px] shrink-0 sm:w-24" />
+        {/* A largura fica no invólucro: o VideoCard tem w-full, que venceria um w-* passado por className. */}
+        <div className="w-[84px] shrink-0 sm:w-24">
+          <VideoCard video={first} onOpen={() => setOpen(0)} size="sm" />
+        </div>
         <button type="button" onClick={() => setOpen(0)} className="min-w-0 text-left">
           <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-700">{label ?? `Assista · ${VIDEO_TOPICS[first.topic]}`}</span>
           <span className="mt-1 block text-balance font-bold leading-snug text-ink-900">{first.title}</span>

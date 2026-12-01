@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, FileCheck2, Heart, Menu, Phone, Search, ShoppingBag, User, X } from 'lucide-react'
+import { ArrowRight, FileCheck2, Heart, Menu, Phone, Search, ShoppingBag, ShoppingCart, User, X } from 'lucide-react'
 import { useStore } from '@/store'
 import { useCart, useCurrentUser, usePublicCategories } from '@/store/hooks'
 import { Logo } from '@/components/ui/Logo'
 import { DynamicIcon } from '@/components/ui/Icon'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
-import { Drawer } from '@/components/ui/Modal'
 import { cn, telLink, whatsappLink } from '@/lib/utils'
 import { RESULTS_PATH, SHOP_PATH, checkupsFirst, shopCategoryName, shopUrl } from '@/lib/routes'
 import { SearchBox } from './SearchBox'
@@ -75,7 +74,14 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [menuTop, setMenuTop] = useState(0)
+  const headerRef = useRef<HTMLElement>(null)
   const location = useLocation()
+
+  const toggleMenu = () => {
+    if (!menuOpen) setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 0)
+    setMenuOpen((o) => !o)
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -89,14 +95,27 @@ export function Header() {
     setSearchOpen(false)
   }, [location.pathname])
 
+  // Menu aberto: trava a rolagem da página e fecha com Esc.
+  useEffect(() => {
+    if (!menuOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
+
 
   return (
     <>
-      <header className={cn('sticky top-0 z-50 border-b transition-all duration-300', scrolled ? 'border-ink-100 bg-white/90 shadow-[0_8px_30px_-12px_rgba(28,21,20,.12)] backdrop-blur-xl' : 'border-transparent bg-white')}>
+      <header ref={headerRef} className={cn('sticky top-0 z-50 border-b transition-all duration-300', scrolled ? 'border-ink-100 bg-white/90 shadow-[0_8px_30px_-12px_rgba(28,21,20,.12)] backdrop-blur-xl' : 'border-transparent bg-white')}>
         <div className="container">
           <div className={cn('flex items-center gap-3 transition-all duration-300 lg:gap-8', scrolled ? 'h-16' : 'h-[72px] lg:h-20')}>
-            <button type="button" className="-ml-2 grid h-11 w-11 place-items-center rounded-xl text-ink-800 hover:bg-ink-100 lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Abrir menu">
-              <Menu className="h-6 w-6" />
+            <button type="button" className="-ml-2 grid h-11 w-11 place-items-center rounded-xl text-ink-800 hover:bg-ink-100 lg:hidden" onClick={toggleMenu} aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} aria-controls="mobile-menu">
+              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
             <Logo className={cn('transition-all duration-300', scrolled ? 'h-9' : 'h-10 lg:h-12')} />
 
@@ -135,6 +154,8 @@ export function Header() {
           </div>
         </div>
 
+        <QuickActions />
+
         <nav className="relative hidden border-t border-ink-100/80 lg:block" aria-label="Principal">
           <div className="container flex h-12 items-center justify-between">
             <ul className="flex items-center gap-1">
@@ -168,7 +189,16 @@ export function Header() {
             </div>
           </div>
         </nav>
+
+        <MobileMenu open={menuOpen} top={menuTop} onClose={() => setMenuOpen(false)} />
       </header>
+
+      {/* Fundo escurecido atrás do menu. Fica fora do header porque o backdrop-blur dele prenderia um elemento fixed. */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div className="fixed inset-0 z-40 bg-ink-900/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMenuOpen(false)} aria-hidden />
+        )}
+      </AnimatePresence>
 
       {/* Busca mobile em tela cheia */}
       <AnimatePresence>
@@ -187,75 +217,104 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   )
 }
 
-function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** Atalhos fixos no celular: ficam visíveis no topo, inclusive com o menu aberto. */
+function QuickActions() {
+  const base = 'flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[12.5px] font-semibold tracking-[-0.01em] transition active:scale-[0.97] min-[390px]:text-[13.5px]'
+  return (
+    <div className="border-t border-ink-100/80 lg:hidden">
+      <div className="container grid grid-cols-2 gap-2.5 py-2.5">
+        <NavLink to={SHOP_PATH} className={({ isActive }) => cn(base, 'bg-brand-600 text-white shadow-brand hover:bg-brand-700', isActive && 'bg-brand-700')}>
+          <ShoppingCart className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
+          Comprar Exames
+        </NavLink>
+        <NavLink to={RESULTS_PATH} className={({ isActive }) => cn(base, 'ring-1 ring-inset', isActive ? 'bg-brand-600 text-white ring-brand-600' : 'bg-brand-50 text-brand-700 ring-brand-100 hover:bg-brand-100')}>
+          <FileCheck2 className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
+          Resultados de Exames
+        </NavLink>
+      </div>
+    </div>
+  )
+}
+
+/** Menu do celular: abre logo abaixo dos atalhos, que continuam à mostra. */
+function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClose: () => void }) {
   const settings = useStore((s) => s.settings)
   const categories = usePublicCategories()
   const user = useCurrentUser()
+  const itemClass = ({ isActive }: { isActive: boolean }) => cn('flex h-12 items-center rounded-xl px-3 text-[15px] font-semibold', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-800 hover:bg-ink-50')
   return (
-    <Drawer open={open} onClose={onClose} side="left" label="Menu">
-      <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-        <Logo className="h-9" />
-        <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full bg-ink-100" aria-label="Fechar menu">
-          <X className="h-5 w-5" />
-        </button>
-      </div>
-      <div className="flex-1 overflow-y-auto px-5 py-5">
-        <Link to="/minha-conta" onClick={onClose} className="mb-5 flex items-center gap-3 rounded-2xl bg-ink-50 p-3.5">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-600 font-bold text-white">{user ? user.name.charAt(0) : <User className="h-5 w-5" />}</span>
-          <span>
-            <span className="block text-xs text-ink-500">{user ? 'Olá,' : 'Área do paciente'}</span>
-            <span className="block font-semibold text-ink-900">{user ? user.name : 'Entrar ou cadastrar'}</span>
-          </span>
-        </Link>
-        <nav className="space-y-0.5">
-          {NAV.map((n) =>
-            n.highlight ? (
-              <NavLink key={n.to} to={n.to} onClick={onClose} className="my-1.5 flex items-center gap-3 rounded-2xl bg-[#1F0C0D] p-3 text-white">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-brand">
-                  <FileCheck2 className="h-5 w-5" strokeWidth={1.8} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-semibold">{n.label}</span>
-                  <span className="block text-xs text-brand-100/70">Consulta rápida e segura</span>
-                </span>
-                <ArrowRight className="h-4 w-4 text-peach-200" />
-              </NavLink>
-            ) : (
-              <NavLink key={n.to} to={n.to} end={n.end} onClick={onClose} className={({ isActive }) => cn('flex h-12 items-center rounded-xl px-3 text-[15px] font-semibold', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-800 hover:bg-ink-50')}>
-                {n.label}
-              </NavLink>
-            ),
-          )}
-          <NavLink to="/pedidos" onClick={onClose} className={({ isActive }) => cn('flex h-12 items-center rounded-xl px-3 text-[15px] font-semibold', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-800 hover:bg-ink-50')}>
-            Meus pedidos
-          </NavLink>
-          <NavLink to="/favoritos" onClick={onClose} className={({ isActive }) => cn('flex h-12 items-center rounded-xl px-3 text-[15px] font-semibold', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-800 hover:bg-ink-50')}>
-            Favoritos
-          </NavLink>
-        </nav>
-        <p className="mb-2 mt-6 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-400">Comprar por categoria</p>
-        <div className="grid grid-cols-2 gap-2">
-          {checkupsFirst(categories).map((c) => (
-            <Link key={c.id} to={shopUrl(c.slug)} onClick={onClose} className="flex items-center gap-2 rounded-xl bg-ink-50 p-2.5 text-[13px] font-medium text-ink-800">
-              <DynamicIcon name={c.icon} className="h-4 w-4 shrink-0 text-brand-600" />
-              <span className="truncate">{shopCategoryName(c)}</span>
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          id="mobile-menu"
+          role="dialog"
+          aria-label="Menu"
+          className="absolute inset-x-0 top-full flex flex-col overflow-hidden border-t border-ink-100 bg-white shadow-lift lg:hidden"
+          // Desconta a barra de navegação inferior (4rem) para o fim do menu não ficar escondido atrás dela.
+          style={{ maxHeight: `calc(100dvh - ${top}px - 4rem - env(safe-area-inset-bottom))` }}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+        >
+          <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+            <Link to="/minha-conta" onClick={onClose} className="mb-5 flex items-center gap-3 rounded-2xl bg-ink-50 p-3.5">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-600 font-bold text-white">{user ? user.name.charAt(0) : <User className="h-5 w-5" />}</span>
+              <span>
+                <span className="block text-xs text-ink-500">{user ? 'Olá,' : 'Área do paciente'}</span>
+                <span className="block font-semibold text-ink-900">{user ? user.name : 'Entrar ou cadastrar'}</span>
+              </span>
             </Link>
-          ))}
-        </div>
-      </div>
-      <div className="space-y-2 border-t border-ink-100 p-5 safe-bottom">
-        <a href={whatsappLink(settings.whatsapp, 'Olá! Gostaria de informações sobre exames.')} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] font-semibold text-white">
-          <WhatsAppIcon className="h-5 w-5" /> Falar no WhatsApp
-        </a>
-        <a href={telLink(settings.phone)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink-100 font-semibold text-ink-800">
-          <Phone className="h-4 w-4" /> {settings.phone}
-        </a>
-      </div>
-    </Drawer>
+            <nav className="space-y-0.5">
+              {NAV.map((n) =>
+                n.highlight ? (
+                  <NavLink key={n.to} to={n.to} onClick={onClose} className="my-1.5 flex items-center gap-3 rounded-2xl bg-[#1F0C0D] p-3 text-white">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-brand">
+                      <FileCheck2 className="h-5 w-5" strokeWidth={1.8} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold">{n.label}</span>
+                      <span className="block text-xs text-brand-100/70">Consulta rápida e segura</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-peach-200" />
+                  </NavLink>
+                ) : (
+                  <NavLink key={n.to} to={n.to} end={n.end} onClick={onClose} className={itemClass}>
+                    {n.label}
+                  </NavLink>
+                ),
+              )}
+              <NavLink to="/pedidos" onClick={onClose} className={itemClass}>
+                Meus pedidos
+              </NavLink>
+              <NavLink to="/favoritos" onClick={onClose} className={itemClass}>
+                Favoritos
+              </NavLink>
+            </nav>
+            <p className="mb-2 mt-6 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-400">Comprar por categoria</p>
+            <div className="grid grid-cols-2 gap-2">
+              {checkupsFirst(categories).map((c) => (
+                <Link key={c.id} to={shopUrl(c.slug)} onClick={onClose} className="flex items-center gap-2 rounded-xl bg-ink-50 p-2.5 text-[13px] font-medium text-ink-800">
+                  <DynamicIcon name={c.icon} className="h-4 w-4 shrink-0 text-brand-600" />
+                  <span className="truncate">{shopCategoryName(c)}</span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-6 space-y-2 border-t border-ink-100 pt-5">
+              <a href={whatsappLink(settings.whatsapp, 'Olá! Gostaria de informações sobre exames.')} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] font-semibold text-white">
+                <WhatsAppIcon className="h-5 w-5" /> Falar no WhatsApp
+              </a>
+              <a href={telLink(settings.phone)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink-100 font-semibold text-ink-800">
+                <Phone className="h-4 w-4" /> {settings.phone}
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
