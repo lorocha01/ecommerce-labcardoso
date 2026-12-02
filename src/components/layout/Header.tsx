@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FileCheck2, Menu, Phone, Search, ShoppingBag, ShoppingCart, User, X } from 'lucide-react'
+import { FileCheck2, Menu, Phone, ShoppingBag, ShoppingCart, X } from 'lucide-react'
 import { useStore } from '@/store'
-import { useCart, useCurrentUser } from '@/store/hooks'
+import { useCart } from '@/store/hooks'
 import { Logo } from '@/components/ui/Logo'
 import { cn, telLink } from '@/lib/utils'
 import { RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
-import { SearchBox } from './SearchBox'
 
 type NavItem = { to: string; label: string; end?: boolean; highlight?: boolean }
 const NAV: NavItem[] = [
@@ -69,7 +68,6 @@ export function Header() {
   const settings = useStore((s) => s.settings)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
   const [menuTop, setMenuTop] = useState(0)
   const headerRef = useRef<HTMLElement>(null)
   const location = useLocation()
@@ -88,7 +86,6 @@ export function Header() {
 
   useEffect(() => {
     setMenuOpen(false)
-    setSearchOpen(false)
   }, [location.pathname])
 
   // Menu aberto: trava a rolagem da página e fecha com Esc.
@@ -116,9 +113,6 @@ export function Header() {
             <Logo className={cn('transition-all duration-300', scrolled ? 'h-9' : 'h-10 lg:h-12')} />
 
             <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
-              <button type="button" onClick={() => setSearchOpen(true)} className="grid h-11 w-11 place-items-center rounded-xl text-ink-800 hover:bg-ink-100 lg:hidden" aria-label="Buscar exames">
-                <Search className="h-[22px] w-[22px]" strokeWidth={1.8} />
-              </button>
               {/* Atalhos principais no topo (no celular eles ficam no banner da página inicial) */}
               <div className="hidden items-center gap-2.5 lg:flex">
                 <NavLink
@@ -195,30 +189,12 @@ export function Header() {
         )}
       </AnimatePresence>
 
-      {/* Busca mobile em tela cheia */}
-      <AnimatePresence>
-        {searchOpen && (
-          <motion.div className="fixed inset-0 z-[75] bg-canvas/95 backdrop-blur-xl lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="container pt-4">
-              <div className="mb-4 flex items-center justify-between">
-                <span className="text-lg font-bold text-ink-900">Buscar exames</span>
-                <button type="button" onClick={() => setSearchOpen(false)} className="grid h-10 w-10 place-items-center rounded-full bg-white shadow-soft" aria-label="Fechar busca">
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <SearchBox variant="overlay" autoFocus onNavigate={() => setSearchOpen(false)} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
     </>
   )
 }
 
 /** Menu do celular: abre logo abaixo do topo. */
 function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClose: () => void }) {
-  const user = useCurrentUser()
   const itemClass = ({ isActive }: { isActive: boolean }) => cn('flex h-12 items-center rounded-xl px-3 text-[15px] font-semibold', isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-800 hover:bg-ink-50')
   return (
     <AnimatePresence>
@@ -236,25 +212,12 @@ function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClos
           transition={{ duration: 0.2, ease: 'easeOut' }}
         >
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-            <Link to="/minha-conta" onClick={onClose} className="mb-5 flex items-center gap-3 rounded-2xl bg-ink-50 p-3.5">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-600 font-bold text-white">{user ? user.name.charAt(0) : <User className="h-5 w-5" />}</span>
-              <span>
-                <span className="block text-xs text-ink-500">{user ? 'Olá,' : 'Área do paciente'}</span>
-                <span className="block font-semibold text-ink-900">{user ? user.name : 'Entrar ou cadastrar'}</span>
-              </span>
-            </Link>
             <nav className="space-y-0.5">
               {NAV.filter((n) => !n.highlight).map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} onClick={onClose} className={itemClass}>
                   {n.label}
                 </NavLink>
               ))}
-              <NavLink to="/pedidos" onClick={onClose} className={itemClass}>
-                Meus pedidos
-              </NavLink>
-              <NavLink to="/favoritos" onClick={onClose} className={itemClass}>
-                Favoritos
-              </NavLink>
             </nav>
           </div>
         </motion.div>

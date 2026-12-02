@@ -65,7 +65,7 @@ export const faq: FaqItem[] = [
   {
     group: 'resultados',
     q: 'Como acesso meus resultados?',
-    a: 'Pelo portal oficial do laboratório: use o botão “Resultados de Exames” no menu do site ou “Acessar meus resultados” na página inicial. O prazo estimado de cada exame aparece na página do exame.',
+    a: 'Pelo portal oficial do laboratório: toque em “Resultados de Exames” e depois em “Acessar meus resultados”. O prazo estimado de cada exame aparece na página do exame.',
   },
   {
     group: 'resultados',

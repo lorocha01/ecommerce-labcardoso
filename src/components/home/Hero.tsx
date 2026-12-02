@@ -53,7 +53,7 @@ export function Hero() {
             <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22, duration: 0.6 }} className="mt-6 max-w-xl text-pretty text-[16.5px] leading-relaxed text-ink-600 sm:text-lg">
               {current.subtitle}
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }} className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }} className="mt-8 hidden gap-3 lg:flex">
               {current.primaryText &&
                 (isExternal(current.primaryLink) ? (
                   <a href={current.primaryLink} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg')}>
@@ -66,7 +66,7 @@ export function Hero() {
                 ))}
             </motion.div>
             {/* Celular: atalhos para comprar e ver resultados no lugar dos selos */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-4 grid grid-cols-2 gap-2.5 lg:hidden">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 grid grid-cols-2 gap-2.5 lg:hidden">
               <Link to={SHOP_PATH} className={cn(SHORTCUT, 'bg-brand-600 hover:bg-brand-700')}>
                 <ShoppingCart className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
                 Comprar Exames

@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clock, Facebook, Instagram, Lock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Facebook, Instagram, Lock, Mail, MapPin, Phone } from 'lucide-react'
 import { useStore } from '@/store'
-import { usePublicCategories } from '@/store/hooks'
 import { Logo } from '@/components/ui/Logo'
 import { PixelSquares } from '@/components/ui/PixelSquares'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { telLink, whatsappLink } from '@/lib/utils'
-import { RESULTS_PATH, checkupsFirst, shopCategoryName, shopUrl } from '@/lib/routes'
+import { RESULTS_PATH } from '@/lib/routes'
 
 export function Footer() {
   const s = useStore((st) => st.settings)
-  const categories = usePublicCategories()
   const year = new Date().getFullYear()
   return (
     <footer className="relative mt-24 overflow-hidden bg-[#1F0C0D] text-brand-100/80">
@@ -36,7 +34,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr]">
           <div>
             <Logo variant="white" className="h-12" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-brand-100/60">{s.legalName}. Análises clínicas em {s.city}/{s.state} e região.</p>
@@ -52,24 +50,6 @@ export function Footer() {
                 </a>
               )}
             </div>
-          </div>
-
-          <div>
-            <h3 className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Comprar exames</h3>
-            <ul className="space-y-2.5 text-sm">
-              {checkupsFirst(categories).slice(0, 7).map((c) => (
-                <li key={c.id}>
-                  <Link to={shopUrl(c.slug)} className="transition hover:text-white">
-                    {shopCategoryName(c)}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link to="/exames" className="inline-flex items-center gap-1 font-semibold text-peach-200 hover:text-white">
-                  Todos os exames <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </li>
-            </ul>
           </div>
 
           <div>
