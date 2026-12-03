@@ -1,36 +1,15 @@
 import { Hero } from '@/components/home/Hero'
-import {
-  CategoriesSection,
-  CompaniesAndInsurances,
-  Differentials,
-  ExamJourney,
-  FaqSection,
-  FeaturedSection,
-  HowItWorks,
-  LocationSection,
-  TrustStrip,
-} from '@/components/home/Sections'
-import { VideoShowcase } from '@/components/video/VideoShowcase'
+import { Differentials, FaqSection, FeaturedSection, LocationSection } from '@/components/home/Sections'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 
 export default function Home() {
   useDocumentTitle('Exames laboratoriais com praticidade e confiança')
   return (
     <>
+      {/* Home enxuta: banner, exames em destaque, diferenciais, dúvidas e localização. */}
       <Hero />
-      <TrustStrip />
-      <CategoriesSection />
       <FeaturedSection />
       <Differentials />
-      <VideoShowcase
-        placement="home"
-        eyebrow="Por dentro do Cardoso"
-        title={<>Veja de perto quem <em className="italic text-brand-600">cuida de você.</em></>}
-        description="Conheça nossa estrutura, a equipe e o cuidado em cada etapa — do atendimento à coleta. Assista aos vídeos do laboratório."
-      />
-      <HowItWorks />
-      <ExamJourney />
-      <CompaniesAndInsurances />
       <FaqSection />
       <LocationSection />
     </>

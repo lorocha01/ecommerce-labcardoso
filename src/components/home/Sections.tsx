@@ -127,7 +127,7 @@ export function CategoriesSection() {
 export function FeaturedSection() {
   const products = usePublicProducts()
   const s = useStore((st) => st.settings)
-  const featured = products.filter((p) => p.featured).slice(0, 8)
+  const featured = products.filter((p) => p.featured).slice(0, 4)
   if (!featured.length) return null
   return (
     <section className="relative py-20 lg:py-24">
@@ -139,7 +139,7 @@ export function FeaturedSection() {
           description={s.homeFeaturedSubtitle}
           action={
             <Link to="/exames" className={buttonClass('primary', 'md')}>
-              Confira nossos exames <ArrowRight className="arrow h-4 w-4" />
+              Ver todos os exames <ArrowRight className="arrow h-4 w-4" />
             </Link>
           }
         />
@@ -333,9 +333,9 @@ export function CompaniesAndInsurances() {
 /* ───────────────────────────── FAQ */
 export function FaqSection() {
   const s = useStore((st) => st.settings)
-  const items = faq.filter((f) => ['compra', 'preparo'].includes(f.group)).slice(0, 6)
+  const items = faq.filter((f) => ['compra', 'preparo'].includes(f.group)).slice(0, 4)
   return (
-    <section className="pb-20 lg:pb-28">
+    <section className="py-20 lg:py-28">
       <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
           <span className="eyebrow">
