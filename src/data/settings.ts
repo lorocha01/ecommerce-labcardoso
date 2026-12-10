@@ -11,7 +11,7 @@ export const settings: StoreSettings = {
   legalName: 'Laboratório Cardoso Borges Ltda.',
   logoUrl: '/brand/logo-cardoso.png',
   logoWhiteUrl: '/brand/logo-cardoso-white.png',
-  phone: '(16) 3171-1123',
+  phone: '(16) 99167-5031',
   whatsapp: '(16) 99167-5031',
   email: 'labcardoso@outlook.com',
   address: 'Rua Tenente Salviano, 136',

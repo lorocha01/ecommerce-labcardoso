@@ -379,7 +379,7 @@ export function LocationSection() {
               {[
                 { icon: MapPin, label: 'Endereço', value: `${s.address} – ${s.district}`, extra: `${s.city}/${s.state} · CEP ${s.cep}` },
                 { icon: Clock, label: 'Horário de atendimento', value: s.hours, extra: `${s.hoursSaturday}${s.hoursNote ? ` · ${s.hoursNote}` : ''}` },
-                { icon: Phone, label: 'Telefone e WhatsApp', value: `${s.phone} · ${s.whatsapp}`, extra: 'Atendimento por telefone ou mensagem' },
+                { icon: Phone, label: 'Telefone e WhatsApp', value: s.phone === s.whatsapp ? s.phone : `${s.phone} · ${s.whatsapp}`, extra: 'Atendimento por telefone ou mensagem' },
                 { icon: Mail, label: 'E-mail', value: s.email, extra: 'Respondemos em horário comercial' },
               ].map(({ icon: Icon, label, value, extra }) => (
                 <div key={label} className="flex gap-4">

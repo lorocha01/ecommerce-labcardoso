@@ -7,7 +7,7 @@ import { users } from '@/data/users'
 import type { ActivityLog } from '@/types'
 import type { PersistedData } from './types'
 
-export const DATA_VERSION = 1
+export const DATA_VERSION = 2
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v))
 

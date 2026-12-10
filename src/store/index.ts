@@ -354,7 +354,15 @@ export const useStore = create<AppState>()(
         recentSearches: s.recentSearches,
         currentUserId: s.currentUserId,
       }),
-      migrate: (persisted) => persisted as PersistedData,
+      migrate: (persisted, fromVersion) => {
+        const data = persisted as PersistedData
+        // v2: telefone de contato passa a ser o (16) 99167-5031. Só substitui o
+        // número antigo padrão, preservando um telefone editado no painel.
+        if (fromVersion < 2 && data.settings?.phone === '(16) 3171-1123') {
+          data.settings = { ...data.settings, phone: '(16) 99167-5031' }
+        }
+        return { ...data, version: DATA_VERSION }
+      },
     },
   ),
 )
