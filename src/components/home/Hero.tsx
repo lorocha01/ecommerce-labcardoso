@@ -9,7 +9,6 @@ import { RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
 import { HeroArt } from './HeroArt'
 
 const DURATION = 8000
-const SHORTCUT = 'flex h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[12.5px] font-semibold tracking-[-0.01em] text-white shadow-brand transition active:scale-[0.97] min-[390px]:text-[13.5px]'
 
 export function Hero() {
   const allBanners = useStore((s) => s.banners)
@@ -67,13 +66,23 @@ export function Hero() {
             </motion.div>
             {/* Celular: atalhos para comprar e ver resultados no lugar dos selos */}
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 grid grid-cols-2 gap-2.5 lg:hidden">
-              <Link to={SHOP_PATH} className={cn(SHORTCUT, 'bg-brand-600 hover:bg-brand-700')}>
-                <ShoppingCart className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
-                Comprar Exames
+              {/* Resultados em destaque, ocupando a linha inteira */}
+              <Link
+                to={RESULTS_PATH}
+                className="col-span-2 flex h-16 items-center gap-3 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 pl-2 pr-4 text-white shadow-[0_14px_34px_-12px_rgba(124,22,27,.75)] ring-2 ring-brand-200/70 transition active:scale-[0.98]"
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-brand-700">
+                  <FileCheck2 className="h-6 w-6" strokeWidth={2.2} />
+                </span>
+                <span className="flex flex-1 flex-col leading-none">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-100">Acesse online</span>
+                  <span className="mt-1 text-[16px] font-bold tracking-[-0.01em]">Resultados de Exames</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0" />
               </Link>
-              <Link to={RESULTS_PATH} className={cn(SHORTCUT, 'bg-brand-600 hover:bg-brand-700')}>
-                <FileCheck2 className="hidden h-4 w-4 shrink-0 min-[360px]:block" strokeWidth={2} />
-                Resultados de Exames
+              <Link to={SHOP_PATH} className="col-span-2 flex h-12 items-center justify-center gap-1.5 rounded-xl bg-white text-[14px] font-semibold text-brand-700 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50 active:scale-[0.97]">
+                <ShoppingCart className="h-4 w-4 shrink-0" strokeWidth={2} />
+                Comprar Exames
               </Link>
             </motion.div>
 <motion.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 hidden flex-wrap gap-x-6 sm:mt-10 gap-y-3 text-[13px] lg:flex font-medium text-ink-600">

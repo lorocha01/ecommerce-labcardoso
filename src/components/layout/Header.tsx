@@ -119,25 +119,31 @@ export function Header() {
                   to={SHOP_PATH}
                   className={({ isActive }) =>
                     cn(
-                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold text-white shadow-brand transition-all duration-200 active:scale-[0.97]',
-                      isActive ? 'bg-brand-700' : 'bg-brand-600 hover:bg-brand-700',
+                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold ring-1 ring-inset transition-all duration-200 active:scale-[0.97]',
+                      isActive ? 'bg-brand-50 text-brand-700 ring-brand-300' : 'bg-white text-brand-700 ring-brand-200 hover:bg-brand-50 hover:ring-brand-300',
                     )
                   }
                 >
                   <ShoppingCart className="h-[18px] w-[18px]" strokeWidth={2} />
                   Comprar Exames
                 </NavLink>
+                {/* Destaque principal do topo: acesso aos resultados */}
                 <NavLink
                   to={RESULTS_PATH}
                   className={({ isActive }) =>
                     cn(
-                      'inline-flex h-11 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold text-white shadow-brand transition-all duration-200 active:scale-[0.97]',
-                      isActive ? 'bg-brand-700' : 'bg-brand-600 hover:bg-brand-700',
+                      'group inline-flex h-[52px] items-center gap-3 rounded-2xl bg-gradient-to-br py-1.5 pl-1.5 pr-5 text-white shadow-[0_14px_34px_-12px_rgba(124,22,27,.75)] ring-2 ring-brand-200/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(124,22,27,.85)] active:scale-[0.97]',
+                      isActive ? 'from-brand-800 to-brand-950' : 'from-brand-600 to-brand-800 hover:from-brand-700 hover:to-brand-900',
                     )
                   }
                 >
-                  <FileCheck2 className="h-[18px] w-[18px]" strokeWidth={2} />
-                  Resultados de Exames
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand-700 transition-transform duration-200 group-hover:scale-105">
+                    <FileCheck2 className="h-5 w-5" strokeWidth={2.2} />
+                  </span>
+                  <span className="flex flex-col items-start leading-none">
+                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-100">Acesse online</span>
+                    <span className="mt-1 text-[15px] font-bold tracking-[-0.01em]">Resultados de Exames</span>
+                  </span>
                 </NavLink>
               </div>
               <CartLink className="lg:hidden" />
