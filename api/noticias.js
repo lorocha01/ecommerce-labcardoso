@@ -4,14 +4,15 @@
  *   ?resumo=1        3 notícias para a página inicial, sem avisos internos da agência
  *   ?assunto=<slug>  filtra por assunto (ver TOPICS)
  *   ?q=<texto>       busca em todo o acervo
- *   ?inicio=<n>      paginação: quantas notícias pular
+ *   ?pagina=<n>      página da lista, a partir de 1
  *
  * Roda como função na Vercel porque a Anvisa não libera CORS para outros domínios.
  * Entrega só título, resumo, data, foto e link: a leitura completa acontece no site da Anvisa.
  */
 const ANVISA = 'https://www.gov.br/anvisa/'
 const SOURCE = `${ANVISA}++api++/pt-br/assuntos/noticias-anvisa/@search`
-const PAGE_SIZE = 12
+/** 1 em destaque + 12: fecha as linhas da grade de 2 e de 3 colunas. */
+const PAGE_SIZE = 13
 
 /** Assuntos da página Notícias: termos procurados no título. Os slugs são os mesmos de src/lib/news.ts. */
 const TOPICS = {
@@ -51,14 +52,14 @@ const toNews = (n) => {
 export async function GET(request) {
   const input = new URL(request.url).searchParams
   const summary = input.get('resumo') === '1'
-  const start = Math.min(Math.max(Number.parseInt(input.get('inicio') ?? '', 10) || 0, 0), 20000)
+  const page = Math.min(Math.max(Number.parseInt(input.get('pagina') ?? '', 10) || 1, 1), 5000)
 
   const query = new URLSearchParams({
     portal_type: 'News Item',
     sort_on: 'effective',
     sort_order: 'descending',
     b_size: String(summary ? 30 : PAGE_SIZE),
-    b_start: String(summary ? 0 : start),
+    b_start: String(summary ? 0 : (page - 1) * PAGE_SIZE),
   })
   query.append('metadata_fields', 'effective')
   query.append('metadata_fields', 'image_scales')
@@ -79,12 +80,12 @@ export async function GET(request) {
     if (summary) {
       const health = all.filter((n) => !INSTITUTIONAL.test(n.title))
       const items = (health.length >= 3 ? health : all).slice(0, 3).map(toNews)
-      return json({ items, total: items.length }, 200, 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600')
+      return json({ items, pages: 1 }, 200, 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600')
     }
     // Cache de 1 min: a página consulta a cada minuto e a Anvisa recebe no máximo uma consulta por minuto por filtro.
-    return json({ items: all.map(toNews), total: data.items_total ?? all.length }, 200, 'public, max-age=0, s-maxage=60')
+    return json({ items: all.map(toNews), pages: Math.ceil((data.items_total ?? all.length) / PAGE_SIZE) }, 200, 'public, max-age=0, s-maxage=60')
   } catch (error) {
     console.error('[noticias]', error)
-    return json({ items: [], total: 0 }, 502, 'no-store')
+    return json({ items: [], pages: 0 }, 502, 'no-store')
   }
 }

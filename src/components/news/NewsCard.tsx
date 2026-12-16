@@ -1,20 +1,27 @@
 import { useState } from 'react'
-import { ArrowUpRight, Newspaper } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import type { NewsItem } from '@/lib/news'
+import { newsPhotos } from '@/lib/newsPhotos'
 import { formatDate, formatRelative } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-function NewsPhoto({ src, className }: { src: string | null; className?: string }) {
-  const [broken, setBroken] = useState(false)
+/** Nunca fica vazia: se uma foto faltar ou falhar, passa para a próxima reserva. */
+function NewsPhoto({ news }: { news: NewsItem }) {
+  const photos = newsPhotos(news)
+  const [failed, setFailed] = useState<string[]>([])
+  const current = photos.find((p) => !failed.includes(p.src)) ?? photos[photos.length - 1]
   return (
-    <div className={cn('aspect-[4/3] overflow-hidden bg-gradient-to-br from-peach-100 to-brand-50', className)}>
-      {src && !broken ? (
-        <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} className="h-full w-full object-cover" />
-      ) : (
-        <div className="grid h-full place-items-center text-brand-600/40">
-          <Newspaper className="h-10 w-10" strokeWidth={1.5} />
-        </div>
-      )}
+    <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-peach-100 to-brand-50">
+      <img
+        key={current.src}
+        src={current.src}
+        alt=""
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed((list) => [...list, current.src])}
+        className="h-full w-full object-cover"
+      />
+      {current.illustrative && <span className="absolute bottom-3 left-3 rounded-full bg-ink-900/70 px-2.5 py-1 text-[11px] font-medium text-white">Imagem ilustrativa</span>}
     </div>
   )
 }
@@ -31,7 +38,7 @@ export function NewsCard({ news, isNew, lead, photo = true }: { news: NewsItem; 
         lead && 'lg:grid lg:grid-cols-2',
       )}
     >
-      {photo && <NewsPhoto src={news.image} />}
+      {photo && <NewsPhoto news={news} />}
       <div className={cn('flex flex-1 flex-col p-6', lead && 'lg:justify-center lg:p-10')}>
         <div className="flex items-center gap-2 text-[13px] font-medium text-ink-500">
           {isNew && <span className="rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-bold text-white">Nova</span>}

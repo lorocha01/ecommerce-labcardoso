@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { NewsCard } from '@/components/news/NewsCard'
 import { Button } from '@/components/ui/Button'
+import { Pagination } from '@/components/ui/Pagination'
 import { ANVISA_NEWS_URL, NEWS_TOPICS } from '@/lib/news'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'
 import { useLiveNews } from '@/lib/useLiveNews'
@@ -15,7 +16,8 @@ export default function News() {
   const q = params.get('q') ?? ''
   const topic = NEWS_TOPICS.some((t) => t.slug === params.get('assunto')) ? params.get('assunto')! : ''
   const [text, setText] = useState(q)
-  const { items, total, checkedAt, fresh, failed, loadingMore, moreFailed, loadMore, refresh } = useLiveNews(topic, q)
+  const page = Math.max(Number.parseInt(params.get('pagina') ?? '', 10) || 1, 1)
+  const { items, pages, checkedAt, fresh, failed, refresh } = useLiveNews(topic, q, page)
   const loading = !checkedAt && !failed
 
   const setFilter = (key: 'q' | 'assunto', value: string) =>
@@ -24,10 +26,40 @@ export default function News() {
         const next = new URLSearchParams(prev)
         if (value) next.set(key, value)
         else next.delete(key)
+        next.delete('pagina')
         return next
       },
       { replace: true },
     )
+
+  const pageHref = (n: number) => {
+    const next = new URLSearchParams(params)
+    if (n > 1) next.set('pagina', String(n))
+    else next.delete('pagina')
+    return `?${next}`
+  }
+
+  // Ao trocar de página, volta ao começo da lista.
+  const listRef = useRef<HTMLDivElement>(null)
+  const shownPage = useRef(page)
+  useEffect(() => {
+    if (shownPage.current === page) return
+    shownPage.current = page
+    listRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior })
+  }, [page])
+
+  // Link para uma página que não existe (mais): vai para a última.
+  useEffect(() => {
+    if (!checkedAt || !pages || page <= pages) return
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.set('pagina', String(pages))
+        return next
+      },
+      { replace: true },
+    )
+  }, [checkedAt, page, pages, setParams])
 
   // Acompanha mudanças vindas da URL (voltar do navegador, links).
   useEffect(() => setText(q), [q])
@@ -73,7 +105,7 @@ export default function News() {
         </div>
       </PageHeader>
 
-      <div className="container py-10 lg:py-12">
+      <div ref={listRef} className="container scroll-mt-16 py-10 lg:scroll-mt-28 lg:py-12">
         <div className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filtrar por assunto">
           {NEWS_TOPICS.map((t) => (
             <button
@@ -111,24 +143,16 @@ export default function News() {
         )}
 
         {items.length > 0 && (
-          <>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((n, i) => (
-                <li key={n.url} className={cn(i === 0 && 'sm:col-span-2 lg:col-span-3')}>
-                  <NewsCard news={n} isNew={fresh.includes(n.url)} lead={i === 0} />
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-col items-center gap-3 text-center">
-              {moreFailed && <p className="text-[14px] text-ink-600">Não foi possível carregar mais notícias. Tente de novo.</p>}
-              {items.length < total && (
-                <Button variant="secondary" size="lg" loading={loadingMore} disabled={loadingMore} onClick={() => loadMore(items.length)}>
-                  Carregar mais notícias
-                </Button>
-              )}
-            </div>
-          </>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((n, i) => (
+              <li key={n.url} className={cn(i === 0 && 'sm:col-span-2 lg:col-span-3')}>
+                <NewsCard news={n} isNew={fresh.includes(n.url)} lead={i === 0} />
+              </li>
+            ))}
+          </ul>
         )}
+
+        <Pagination page={page} pages={pages} href={pageHref} className="mt-10" />
 
         <p className="mt-12 text-center text-[13px] text-ink-500">
           Textos e fotos:{' '}
