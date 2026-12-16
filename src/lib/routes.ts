@@ -12,6 +12,9 @@ export const shopUrl = (categorySlug?: string, q?: string) => {
 /** Área de resultados de exames. */
 export const RESULTS_PATH = '/resultados'
 
+/** Portal de notícias da Anvisa. */
+export const NEWS_PATH = '/noticias'
+
 /** Categoria de check-ups: exibida como "Check-ups e pacotes" e sempre em primeiro lugar na loja. */
 export const CHECKUPS_SLUG = 'check-ups'
 export const shopCategoryName = (c: { slug: string; name: string }) => (c.slug === CHECKUPS_SLUG ? 'Check-ups e pacotes' : c.name)

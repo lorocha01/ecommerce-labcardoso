@@ -6,7 +6,7 @@ import { useStore } from '@/store'
 import { useCart } from '@/store/hooks'
 import { Logo } from '@/components/ui/Logo'
 import { cn, telLink } from '@/lib/utils'
-import { RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
+import { NEWS_PATH, RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
 
 type NavItem = { to: string; label: string; end?: boolean; highlight?: boolean }
 const NAV: NavItem[] = [
@@ -14,6 +14,7 @@ const NAV: NavItem[] = [
   { to: SHOP_PATH, label: 'Comprar Exames' },
   { to: RESULTS_PATH, label: 'Resultados de Exames', highlight: true },
   { to: '/sobre', label: 'O laboratório' },
+  { to: NEWS_PATH, label: 'Notícias' },
   { to: '/faq', label: 'Dúvidas' },
   { to: '/contato', label: 'Contato' },
 ]

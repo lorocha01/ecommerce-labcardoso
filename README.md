@@ -1,7 +1,9 @@
 # Laboratório Cardoso — E-commerce de exames (demonstrativo)
 
 Loja virtual e painel administrativo **100% frontend** para o Laboratório Cardoso (Pedregulho/SP — *Dedicação e confiança desde 1974*).
-Não há banco de dados, APIs externas, gateway de pagamento ou integração com sistemas laboratoriais: todos os dados são fictícios e ficam no **LocalStorage** do navegador.
+Não há banco de dados, gateway de pagamento ou integração com sistemas laboratoriais: todos os dados da loja são fictícios e ficam no **LocalStorage** do navegador.
+
+A única fonte externa são as notícias da Anvisa (página `/noticias` e bloco **Últimas notícias de saúde** da página inicial): a função `api/noticias.js` (Vercel) lê as notícias públicas do site da agência. A página `/noticias` verifica novidades a cada minuto enquanto está aberta. No `npm run dev` ela roda pelo plugin em `vite.config.ts`.
 
 > ⚠️ **Ambiente de demonstração.** Preços, prazos e orientações clínicas são ilustrativos e estão marcados como "demonstrativos" na interface. Nenhum pagamento é processado. A autenticação (paciente e admin) **não é segura para produção**.
 
@@ -24,11 +26,11 @@ npm run preview    # serve o build
 ## Stack
 
 React 18 · TypeScript · Vite · Tailwind CSS · Zustand (estado + persistência) · React Router · Framer Motion · Recharts · Lucide · Sonner.
-Fontes (Fraunces + Plus Jakarta Sans) empacotadas localmente via `@fontsource` — nenhuma dependência externa em tempo de execução.
+Fontes (Fraunces + Plus Jakarta Sans) empacotadas localmente via `@fontsource` — nenhuma fonte carregada de terceiros em tempo de execução.
 
 ## Rotas
 
-**Loja:** `/` · `/exames` (Comprar exames: todos os exames, check-ups e pacotes; filtro `?categoria=<slug>` e busca `?q=`) · `/exames/:id` · `/resultados` · `/carrinho` · `/checkout` · `/minha-conta` · `/pedidos` · `/pedidos/:id` · `/favoritos` · `/sobre` · `/contato` · `/faq` · `/politica-de-privacidade` · `/termos-de-uso`
+**Loja:** `/` · `/exames` (Comprar exames: todos os exames, check-ups e pacotes; filtro `?categoria=<slug>` e busca `?q=`) · `/exames/:id` · `/resultados` · `/noticias` · `/carrinho` · `/checkout` · `/minha-conta` · `/pedidos` · `/pedidos/:id` · `/favoritos` · `/sobre` · `/contato` · `/faq` · `/politica-de-privacidade` · `/termos-de-uso`
 
 Links antigos `/categorias/:slug` redirecionam para `/exames?categoria=<slug>`. O botão **Acessar meus resultados** abre o portal oficial do laboratório, configurável em *Painel → Configurações → Redes sociais e links*.
 

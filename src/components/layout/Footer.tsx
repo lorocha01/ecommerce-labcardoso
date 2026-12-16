@@ -5,7 +5,7 @@ import { Logo } from '@/components/ui/Logo'
 import { PixelSquares } from '@/components/ui/PixelSquares'
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { telLink, whatsappLink } from '@/lib/utils'
-import { RESULTS_PATH } from '@/lib/routes'
+import { NEWS_PATH, RESULTS_PATH } from '@/lib/routes'
 
 export function Footer() {
   const s = useStore((st) => st.settings)
@@ -58,6 +58,7 @@ export function Footer() {
               {[
                 [RESULTS_PATH, 'Resultados de exames'],
                 ['/sobre', 'Sobre o laboratório'],
+                [NEWS_PATH, 'Notícias'],
                 ['/contato', 'Contato'],
                 ['/faq', 'Perguntas frequentes'],
                 ['/minha-conta', 'Minha conta'],

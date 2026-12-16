@@ -19,11 +19,6 @@ export const faqGroups: Record<FaqItem['group'], string> = {
 export const faq: FaqItem[] = [
   {
     group: 'compra',
-    q: 'Esta loja realiza vendas reais?',
-    a: 'Não. Esta é uma versão demonstrativa da loja virtual do Laboratório Cardoso. Os preços são ilustrativos, nenhum pagamento é processado e nenhum dado é enviado a servidores — tudo fica salvo apenas no seu navegador.',
-  },
-  {
-    group: 'compra',
     q: 'Como funciona a compra de exames pelo site?',
     a: 'Você escolhe os exames, adiciona ao carrinho, informa os dados do paciente, revisa o pedido e escolhe a forma de pagamento. Ao final, recebe um número de pedido para apresentar no laboratório no dia da coleta.',
   },

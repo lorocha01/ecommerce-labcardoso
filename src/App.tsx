@@ -18,6 +18,7 @@ import About from '@/pages/About'
 import Contact from '@/pages/Contact'
 import Faq from '@/pages/Faq'
 import { Privacy, Terms } from '@/pages/Legal'
+import News from '@/pages/News'
 import NotFound from '@/pages/NotFound'
 import Results from '@/pages/Results'
 import { shopUrl } from '@/lib/routes'
@@ -73,6 +74,7 @@ export default function App() {
             <Route path="sobre" element={<About />} />
             <Route path="contato" element={<Contact />} />
             <Route path="faq" element={<Faq />} />
+            <Route path="noticias" element={<News />} />
             <Route path="politica-de-privacidade" element={<Privacy />} />
             <Route path="termos-de-uso" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
