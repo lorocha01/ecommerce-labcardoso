@@ -369,6 +369,10 @@ export const useStore = create<AppState>()(
             b.primaryLink === '/exames/check-up-admissional' ? { ...b, primaryText: 'Falar com o laboratório', primaryLink: '/contato' } : b,
           )
         }
+        // v4: sai o aviso de demonstração do topo; um aviso escrito no painel é mantido.
+        if (fromVersion < 4 && data.settings?.announcement?.startsWith('Ambiente de demonstração')) {
+          data.settings = { ...data.settings, announcement: '', announcementActive: false }
+        }
         return { ...data, version: DATA_VERSION }
       },
     },

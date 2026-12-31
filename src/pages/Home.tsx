@@ -1,6 +1,6 @@
 import { Hero } from '@/components/home/Hero'
 import { Differentials, FaqSection, FeaturedSection, LocationSection } from '@/components/home/Sections'
-import { ResultsForm } from '@/components/home/ResultsForm'
+import { ResultsForm } from '@/components/results/ResultsForm'
 import { ServiceInfo, UnimedHighlight } from '@/components/home/ServiceInfo'
 import { HealthNews } from '@/components/home/HealthNews'
 import { useDocumentTitle } from '@/lib/useDocumentTitle'

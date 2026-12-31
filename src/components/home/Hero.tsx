@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight, FileCheck2, HeartPulse, ShieldCheck, ShoppingCart, Sparkles } from 'lucide-react'
 import { useStore } from '@/store'
+import { ResultsModal } from '@/components/results/ResultsForm'
 import { buttonClass } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
-import { RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
+import { SHOP_PATH } from '@/lib/routes'
 import { HeroArt } from './HeroArt'
 
 const DURATION = 8000
@@ -14,7 +15,9 @@ export function Hero() {
   const allBanners = useStore((s) => s.banners)
   const banners = useMemo(() => allBanners.filter((b) => b.active).sort((a, b) => a.order - b.order), [allBanners])
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [resultsOpen, setResultsOpen] = useState(false)
+  const paused = hovered || resultsOpen
   const current = banners[Math.min(index, banners.length - 1)]
 
   useEffect(() => {
@@ -32,7 +35,7 @@ export function Hero() {
   const isExternal = (l: string) => /^https?:/.test(l)
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-canvas to-canvas" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-roledescription="carrossel" aria-label="Destaques">
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-canvas to-canvas" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} aria-roledescription="carrossel" aria-label="Destaques">
       <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_70%_30%,#000_20%,transparent_70%)]" />
       <div className="absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-peach-200/50 blur-3xl" />
       <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-brand-100/60 blur-3xl" />
@@ -67,19 +70,21 @@ export function Hero() {
             {/* Celular: atalhos para comprar e ver resultados no lugar dos selos */}
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="mt-8 grid grid-cols-2 gap-2.5 lg:hidden">
               {/* Resultados em destaque, ocupando a linha inteira */}
-              <Link
-                to={RESULTS_PATH}
+              <button
+                type="button"
+                onClick={() => setResultsOpen(true)}
+                aria-haspopup="dialog"
                 className="col-span-2 flex h-16 items-center gap-3 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 pl-2 pr-4 text-white shadow-[0_14px_34px_-12px_rgba(124,22,27,.75)] ring-2 ring-brand-200/70 transition active:scale-[0.98]"
               >
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-brand-700">
                   <FileCheck2 className="h-6 w-6" strokeWidth={2.2} />
                 </span>
-                <span className="flex flex-1 flex-col leading-none">
+                <span className="flex flex-1 flex-col text-left leading-none">
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-100">Acesse online</span>
                   <span className="mt-1 text-[16px] font-bold tracking-[-0.01em]">Resultados de Exames</span>
                 </span>
                 <ArrowRight className="h-5 w-5 shrink-0" />
-              </Link>
+              </button>
               <Link to={SHOP_PATH} className="col-span-2 flex h-12 items-center justify-center gap-1.5 rounded-xl bg-white text-[14px] font-semibold text-brand-700 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50 active:scale-[0.97]">
                 <ShoppingCart className="h-4 w-4 shrink-0" strokeWidth={2} />
                 Comprar Exames
@@ -133,6 +138,7 @@ export function Hero() {
           </div>
         )}
       </div>
+      <ResultsModal open={resultsOpen} onClose={() => setResultsOpen(false)} />
     </section>
   )
 }

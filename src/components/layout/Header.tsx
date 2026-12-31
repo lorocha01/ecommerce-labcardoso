@@ -4,15 +4,15 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Clock, FileCheck2, Menu, Phone, ShoppingBag, ShoppingCart, X } from 'lucide-react'
 import { useStore } from '@/store'
 import { useCart } from '@/store/hooks'
+import { ResultsModal } from '@/components/results/ResultsForm'
 import { Logo } from '@/components/ui/Logo'
 import { cn, telLink } from '@/lib/utils'
-import { NEWS_PATH, RESULTS_PATH, SHOP_PATH } from '@/lib/routes'
+import { NEWS_PATH, SHOP_PATH } from '@/lib/routes'
 
-type NavItem = { to: string; label: string; end?: boolean; highlight?: boolean }
+type NavItem = { to: string; label: string; end?: boolean }
 const NAV: NavItem[] = [
   { to: '/', label: 'Início', end: true },
   { to: SHOP_PATH, label: 'Comprar Exames' },
-  { to: RESULTS_PATH, label: 'Resultados de Exames', highlight: true },
   { to: '/sobre', label: 'O laboratório' },
   { to: NEWS_PATH, label: 'Notícias' },
   { to: '/faq', label: 'Dúvidas' },
@@ -26,7 +26,6 @@ export function AnnouncementBar() {
     <div className="relative z-40 bg-brand-900 text-[12px] text-brand-50">
       <div className="container flex h-9 items-center justify-center gap-6 sm:justify-between">
         <p className="truncate text-center">
-          <span className="mr-2 inline-flex rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">Demo</span>
           {settings.announcement}
         </p>
         <div className="hidden shrink-0 items-center gap-5 sm:flex">
@@ -70,6 +69,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuTop, setMenuTop] = useState(0)
+  const [resultsOpen, setResultsOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const location = useLocation()
 
@@ -129,14 +129,11 @@ export function Header() {
                   Comprar Exames
                 </NavLink>
                 {/* Destaque principal do topo: acesso aos resultados */}
-                <NavLink
-                  to={RESULTS_PATH}
-                  className={({ isActive }) =>
-                    cn(
-                      'group inline-flex h-[52px] items-center gap-3 rounded-2xl bg-gradient-to-br py-1.5 pl-1.5 pr-5 text-white shadow-[0_14px_34px_-12px_rgba(124,22,27,.75)] ring-2 ring-brand-200/70 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(124,22,27,.85)] active:scale-[0.97]',
-                      isActive ? 'from-brand-800 to-brand-950' : 'from-brand-600 to-brand-800 hover:from-brand-700 hover:to-brand-900',
-                    )
-                  }
+                <button
+                  type="button"
+                  onClick={() => setResultsOpen(true)}
+                  aria-haspopup="dialog"
+                  className="group inline-flex h-[52px] items-center gap-3 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 py-1.5 pl-1.5 pr-5 text-white shadow-[0_14px_34px_-12px_rgba(124,22,27,.75)] ring-2 ring-brand-200/70 transition-all duration-200 hover:-translate-y-0.5 hover:from-brand-700 hover:to-brand-900 hover:shadow-[0_18px_40px_-12px_rgba(124,22,27,.85)] active:scale-[0.97]"
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand-700 transition-transform duration-200 group-hover:scale-105">
                     <FileCheck2 className="h-5 w-5" strokeWidth={2.2} />
@@ -145,7 +142,7 @@ export function Header() {
                     <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-100">Acesse online</span>
                     <span className="mt-1 text-[15px] font-bold tracking-[-0.01em]">Resultados de Exames</span>
                   </span>
-                </NavLink>
+                </button>
               </div>
               <CartLink className="lg:hidden" />
             </div>
@@ -155,7 +152,7 @@ export function Header() {
         <nav className="relative hidden border-t border-ink-100/80 lg:block" aria-label="Principal">
           <div className="container flex h-12 items-center justify-between">
             <ul className="flex items-center gap-1">
-              {NAV.filter((item) => !item.highlight).map((item) => (
+              {NAV.map((item) => (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
@@ -192,6 +189,8 @@ export function Header() {
         <MobileMenu open={menuOpen} top={menuTop} onClose={() => setMenuOpen(false)} />
       </header>
 
+      <ResultsModal open={resultsOpen} onClose={() => setResultsOpen(false)} />
+
       {/* Fundo escurecido atrás do menu. Fica fora do header porque o backdrop-blur dele prenderia um elemento fixed. */}
       <AnimatePresence>
         {menuOpen && (
@@ -223,7 +222,7 @@ function MobileMenu({ open, top, onClose }: { open: boolean; top: number; onClos
         >
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
             <nav className="space-y-0.5">
-              {NAV.filter((n) => !n.highlight).map((n) => (
+              {NAV.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.end} onClick={onClose} className={itemClass}>
                   {n.label}
                 </NavLink>
