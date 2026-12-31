@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Clock, Facebook, Instagram, Lock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import { useStore } from '@/store'
 import { Logo } from '@/components/ui/Logo'
 import { PixelSquares } from '@/components/ui/PixelSquares'
@@ -93,7 +93,7 @@ export function Footer() {
                   {s.hours}
                   <br />
                   {s.hoursSaturday}
-                  {s.hoursNote && <span className="mt-1 block text-xs text-brand-100/45">{s.hoursNote}</span>}
+                  {s.hoursNote && <span className="mt-1 block text-xs text-white/80">{s.hoursNote}</span>}
                 </span>
               </li>
               <li className="flex gap-3">
@@ -110,9 +110,6 @@ export function Footer() {
           <p>
             © {year} {s.legalName}. Loja virtual demonstrativa — nenhum pagamento real é processado.
           </p>
-          <Link to="/admin/login" className="inline-flex items-center gap-1.5 hover:text-white">
-            <Lock className="h-3.5 w-3.5" /> Painel administrativo
-          </Link>
         </div>
       </div>
     </footer>

@@ -37,6 +37,11 @@ export function whatsappLink(phone: string, message?: string) {
   return `https://wa.me/${full}${message ? `?text=${encodeURIComponent(message)}` : ''}`
 }
 
+/** Endereço do laboratório no Google Maps. */
+export function mapsLink(s: { address: string; district: string; city: string; state: string; cep: string }) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.address}, ${s.district}, ${s.city} - ${s.state}, ${s.cep}`)}`
+}
+
 export function telLink(phone: string) {
   return `tel:+55${onlyDigits(phone)}`
 }

@@ -147,7 +147,7 @@ export default function AdminOrders() {
                   {rows.map((o) => (
                     <tr key={o.id} className="transition hover:bg-ink-50/60">
                       <td className="px-5 py-3">
-                        <Link to={`/admin/pedidos/${o.id}`} className="tabular font-bold text-ink-900 hover:text-brand-700">
+                        <Link to={`/ialabadmin/pedidos/${o.id}`} className="tabular font-bold text-ink-900 hover:text-brand-700">
                           {o.number}
                         </Link>
                         {!o.seeded && <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">LOJA</span>}
@@ -167,7 +167,7 @@ export default function AdminOrders() {
                         <StatusBadge status={o.status} size="sm" />
                       </td>
                       <td className="px-5 py-3 text-right">
-                        <Link to={`/admin/pedidos/${o.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-ink-700 ring-1 ring-inset ring-ink-200 hover:bg-white hover:text-brand-700">
+                        <Link to={`/ialabadmin/pedidos/${o.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-ink-700 ring-1 ring-inset ring-ink-200 hover:bg-white hover:text-brand-700">
                           <Eye className="h-3.5 w-3.5" /> Detalhes
                         </Link>
                       </td>
@@ -180,7 +180,7 @@ export default function AdminOrders() {
             <ul className="divide-y divide-ink-100 md:hidden">
               {rows.map((o) => (
                 <li key={o.id}>
-                  <Link to={`/admin/pedidos/${o.id}`} className="block p-4 active:bg-ink-50">
+                  <Link to={`/ialabadmin/pedidos/${o.id}`} className="block p-4 active:bg-ink-50">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="tabular font-bold">{o.number}</p>

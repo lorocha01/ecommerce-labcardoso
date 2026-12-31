@@ -7,7 +7,7 @@ import { users } from '@/data/users'
 import type { ActivityLog } from '@/types'
 import type { PersistedData } from './types'
 
-export const DATA_VERSION = 2
+export const DATA_VERSION = 3
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v))
 
@@ -32,7 +32,7 @@ export function createSeedData(now = new Date()): PersistedData {
     settings: clone(settings),
     activity,
     cart: [],
-    favorites: ['vitamina-d', 'check-up-essencial'],
+    favorites: [],
     viewed: [],
     recentSearches: [],
     currentUserId: null,

@@ -6,7 +6,6 @@ import { useCategoryMap } from '@/store/hooks'
 import { formatCurrency } from '@/lib/format'
 import { DemoTag } from '@/components/ui/Badge'
 import { cn } from '@/lib/utils'
-import { shopCategoryName } from '@/lib/routes'
 import { ProductArt } from './ProductArt'
 import { AddToCartButton } from './AddToCartButton'
 import { FavoriteButton } from './FavoriteButton'
@@ -29,14 +28,13 @@ export function ProductCard({ product, className, compact }: { product: Product;
       <Link to={url} className="relative block overflow-hidden rounded-[20px]" tabIndex={-1} aria-hidden>
         <ProductArt icon={product.icon} tone={product.tone} imageUrl={product.imageUrl} alt={product.name} className={cn('w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]', compact ? 'aspect-[16/10]' : 'aspect-[4/3]')} />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {product.includes?.length ? <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-ink-800 backdrop-blur">{product.includes.length} exames</span> : null}
           {discount > 0 && <span className="rounded-full bg-ink-900 px-2.5 py-1 text-[11px] font-bold text-white">-{discount}%</span>}
         </div>
       </Link>
       <FavoriteButton productId={product.id} name={product.name} className="absolute right-5 top-5 z-10" />
 
       <div className="flex flex-1 flex-col px-2 pb-1.5 pt-4">
-        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700">{category ? shopCategoryName(category) : 'Exame'}</span>
+        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700">{category ? category.name : 'Exame'}</span>
         <h3 className="mt-1.5 text-[17px] font-bold leading-snug text-ink-900">
           <Link to={url} className="after:absolute after:inset-0 after:rounded-[26px] focus-visible:outline-none">
             {product.name}

@@ -32,7 +32,7 @@ export function searchProducts(products: Product[], categories: Record<string, C
       const words = name.split(/[^a-z0-9]+/).filter(Boolean)
       const tags = p.tags.map(normalize)
       const cat = normalize(categories[p.categoryId]?.name ?? '')
-      const desc = normalize(`${p.shortDescription} ${p.includes?.join(' ') ?? ''}`)
+      const desc = normalize(`${p.shortDescription} ${p.description}`)
       let score = 0
       if (name === q) score += 120
       if (name.startsWith(q)) score += 60

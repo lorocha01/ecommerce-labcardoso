@@ -37,7 +37,7 @@ import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon'
 import { ProductCard } from '@/components/product/ProductCard'
 import { TONES } from '@/components/product/ProductArt'
 import { InlineVideoFeature } from '@/components/video/VideoShowcase'
-import { cn, telLink, whatsappLink } from '@/lib/utils'
+import { cn, mapsLink, telLink, whatsappLink } from '@/lib/utils'
 import { shopUrl } from '@/lib/routes'
 
 /* ───────────────────────────── Faixa de confiança */
@@ -364,7 +364,7 @@ export function FaqSection() {
 /* ───────────────────────────── Atendimento + localização */
 export function LocationSection() {
   const s = useStore((st) => st.settings)
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.address}, ${s.district}, ${s.city} - ${s.state}, ${s.cep}`)}`
+  const mapsUrl = mapsLink(s)
   return (
     <section>
       <div className="container">

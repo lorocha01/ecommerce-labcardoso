@@ -24,7 +24,7 @@ export default function AdminLogin() {
   const [loading, setLoading] = useState(false)
   const [shake, setShake] = useState(0)
 
-  if (session) return <Navigate to="/admin" replace />
+  if (session) return <Navigate to="/ialabadmin" replace />
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,7 +45,7 @@ export default function AdminLogin() {
       }
       logActivity('login', `Login realizado no painel administrativo${remember ? ' (lembrar acesso)' : ''}.`, 'admin')
       toast.success('Login realizado com sucesso', { description: 'Bem-vindo ao painel administrativo.' })
-      navigate((location.state as { from?: string })?.from ?? '/admin', { replace: true })
+      navigate((location.state as { from?: string })?.from ?? '/ialabadmin', { replace: true })
     }, 600)
   }
 

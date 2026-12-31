@@ -1,6 +1,6 @@
 import type { Banner } from '@/types'
 
-/** Banners da página inicial (editáveis em /admin/banners). */
+/** Banners da página inicial (editáveis em /ialabadmin/banners). */
 export const banners: Banner[] = [
   {
     id: 'banner-principal',
@@ -40,8 +40,8 @@ export const banners: Banner[] = [
     subtitle:
       'Análises clínicas para pacientes, fábricas, fazendas e empresas — rotinas admissionais, demissionais e preventivas.',
     art: 'family',
-    primaryText: 'Exames ocupacionais',
-    primaryLink: '/exames/check-up-admissional',
+    primaryText: 'Falar com o laboratório',
+    primaryLink: '/contato',
     secondaryText: '',
     secondaryLink: '',
     active: true,

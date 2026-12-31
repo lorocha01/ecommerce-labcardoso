@@ -27,15 +27,15 @@ import { formatRelative } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const NAV: { to: string; label: string; icon: LucideIcon; end?: boolean; badge?: 'awaiting' }[] = [
-  { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/admin/pedidos', label: 'Pedidos', icon: ShoppingCart, badge: 'awaiting' },
-  { to: '/admin/exames', label: 'Exames', icon: FlaskConical },
-  { to: '/admin/categorias', label: 'Categorias', icon: LayoutGrid },
-  { to: '/admin/clientes', label: 'Clientes', icon: Users },
-  { to: '/admin/financeiro', label: 'Financeiro', icon: Wallet },
-  { to: '/admin/banners', label: 'Banners', icon: Images },
-  { to: '/admin/atividades', label: 'Atividades', icon: Activity },
-  { to: '/admin/configuracoes', label: 'Configurações', icon: Settings },
+  { to: '/ialabadmin', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/ialabadmin/pedidos', label: 'Pedidos', icon: ShoppingCart, badge: 'awaiting' },
+  { to: '/ialabadmin/exames', label: 'Exames', icon: FlaskConical },
+  { to: '/ialabadmin/categorias', label: 'Categorias', icon: LayoutGrid },
+  { to: '/ialabadmin/clientes', label: 'Clientes', icon: Users },
+  { to: '/ialabadmin/financeiro', label: 'Financeiro', icon: Wallet },
+  { to: '/ialabadmin/banners', label: 'Banners', icon: Images },
+  { to: '/ialabadmin/atividades', label: 'Atividades', icon: Activity },
+  { to: '/ialabadmin/configuracoes', label: 'Configurações', icon: Settings },
 ]
 
 function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
@@ -50,7 +50,7 @@ function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; onNavig
     if (session) logActivity('logout', 'Logout realizado no painel administrativo.', session.user)
     logout()
     toast('Sessão encerrada.')
-    navigate('/admin/login')
+    navigate('/ialabadmin/login')
   }
 
   const item = (to: string, label: string, Icon: LucideIcon, opts: { end?: boolean; badge?: number } = {}) => (
@@ -122,7 +122,7 @@ export default function AdminLayout() {
     document.title = 'Painel administrativo · Laboratório Cardoso'
   }, [location.pathname])
 
-  if (!session) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />
+  if (!session) return <Navigate to="/ialabadmin/login" replace state={{ from: location.pathname }} />
 
   const current = NAV.find((n) => (n.end ? location.pathname === n.to : location.pathname.startsWith(n.to)))
 

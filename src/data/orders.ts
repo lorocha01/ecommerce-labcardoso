@@ -63,7 +63,8 @@ const DEMO_USER = { name: 'Paciente Demonstração', email: 'paciente@demo.test'
 
 export function generateDemoOrders(products: Product[], now = new Date()): Order[] {
   const rand = createRandom(1974)
-  const active = products.filter((p) => p.active)
+  // pedidos fictícios usam o catálogo inteiro, inclusive rascunhos
+  const active = products
   const popular = active.filter((p) => p.featured)
   const orders: Order[] = []
   const DAYS = 120

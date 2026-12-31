@@ -1,0 +1,2179 @@
+[
+  {
+    "slug": "check-up-azul",
+    "name": "Check-up Azul",
+    "categoryId": "cat-checkups",
+    "price": 99.9,
+    "installments": {
+      "count": 2,
+      "value": 49.95
+    },
+    "shortDescription": "14 exames essenciais para cuidar da saúde masculina.",
+    "detailTitle": "O que é o Check-up Azul?",
+    "description": "O check-up inclui exames que avaliam células do sangue, glicose, colesterol e triglicerídeos, função dos rins e do fígado, tireoide, vitamina B12 e PSA Total, oferecendo informações importantes para o cuidado preventivo.",
+    "preparationSummary": "Jejum 12h",
+    "requiresPreparation": true,
+    "resultTime": "Até 5 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 12h",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 5 dias úteis",
+        "desc": "Resultado rápido e confiável"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Hemograma Completo, Glicose, Ácido Úrico, Colesterol Total, Colesterol HDL (\"bom\"), Colesterol LDL (\"ruim\"), Triglicerídeos, Creatinina, Ureia, TGO, TGP, TSH Ultrassensível, Vitamina B12 e PSA Total."
+      },
+      {
+        "question": "O que cada exame avalia?",
+        "answer": "Hemograma Completo avalia anemias, infecções e alterações nas células do sangue.\nGlicose avalia os níveis de açúcar no sangue e auxilia na identificação de alterações relacionadas ao diabetes.\nÁcido Úrico avalia os níveis de ácido úrico e auxilia na investigação de gota e alterações metabólicas.\nColesterol Total avalia a quantidade total de colesterol no sangue e o risco cardiovascular.\nColesterol HDL avalia o colesterol associado à proteção cardiovascular.\nColesterol LDL avalia o colesterol que, em excesso, pode aumentar o risco cardiovascular.\nTriglicerídeos avaliam os níveis de gordura no sangue e o risco cardiovascular.\nCreatinina avalia a função dos rins.\nUreia avalia a função renal e auxilia na identificação de alterações nos rins.\nTGO avalia a função do fígado e pode indicar alterações hepáticas.\nTGP avalia a função do fígado e auxilia na identificação de alterações hepáticas.\nTSH Ultrassensível avalia a função da tireoide.\nVitamina B12 avalia os níveis dessa vitamina, importante para o sistema nervoso e a formação das células sanguíneas.\nPSA Total: Exame para rastreamento do câncer de próstata e avaliação da saúde da glândula prostática."
+      },
+      {
+        "question": "Até quando pode realizar a coleta?",
+        "answer": "As coletas devem ser realizadas de 01/10/2026 a 10/01/2027"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "check-up-rosa",
+      "exame-de-espermograma",
+      "toxicologico-cnh",
+      "combo-hiv-hepatites-sifilis"
+    ]
+  },
+  {
+    "slug": "check-up-rosa",
+    "name": "Check-up Rosa",
+    "categoryId": "cat-checkups",
+    "price": 99.9,
+    "installments": {
+      "count": 2,
+      "value": 49.95
+    },
+    "shortDescription": "14 exames essenciais para cuidar da saúde feminina.",
+    "detailTitle": "O que é o Check-up Rosa?",
+    "description": "O check-up inclui exames que avaliam células do sangue, glicose, colesterol e triglicerídeos, função dos rins e do fígado, tireoide, vitamina B12 e vitamina D25 OH, oferecendo informações importantes para o cuidado preventivo.",
+    "preparationSummary": "Jejum 12h",
+    "requiresPreparation": true,
+    "resultTime": "Até 5 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 12h",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 5 dias úteis",
+        "desc": "Resultado rápido e confiável"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Hemograma Completo, Glicose, Ácido Úrico, Colesterol Total, Colesterol HDL (\"bom\"), Colesterol LDL (\"ruim\"), Triglicerídeos, Creatinina, Ureia, TGO, TGP, TSH Ultrassensível, Vitamina B12 e Vitamina D25 OH"
+      },
+      {
+        "question": "O que cada exame avalia?",
+        "answer": "Hemograma Completo avalia anemias, infecções e alterações nas células do sangue.\nGlicose avalia os níveis de açúcar no sangue e auxilia na identificação de alterações relacionadas ao diabetes.\nÁcido Úrico avalia os níveis de ácido úrico e auxilia na investigação de gota e alterações metabólicas.\nColesterol Total avalia a quantidade total de colesterol no sangue e o risco cardiovascular.\nColesterol HDL avalia o colesterol associado à proteção cardiovascular.\nColesterol LDL avalia o colesterol que, em excesso, pode aumentar o risco cardiovascular.\nTriglicerídeos avaliam os níveis de gordura no sangue e o risco cardiovascular.\nCreatinina avalia a função dos rins.\nUreia avalia a função renal e auxilia na identificação de alterações nos rins.\nTGO avalia a função do fígado e pode indicar alterações hepáticas.\nTGP avalia a função do fígado e auxilia na identificação de alterações hepáticas.\nTSH Ultrassensível avalia a função da tireoide.\nVitamina B12 avalia os níveis dessa vitamina, importante para o sistema nervoso e a formação das células sanguíneas.\nVitamina D25 OH avalia os níveis de vitamina D, importante para a saúde dos ossos e o funcionamento do organismo."
+      },
+      {
+        "question": "Até quando pode realizar a coleta?",
+        "answer": "As coletas devem ser realizadas de 01/10/2026 a 10/01/2027"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "check-up-azul",
+      "combo-infeccao-urinaria",
+      "sexagem-fetal",
+      "exame-anti-mulleriano-avalia-a-fertilidade"
+    ]
+  },
+  {
+    "slug": "check-up-canetas-emagrecedoras-basico",
+    "name": "Check-Up Canetas Emagrecedoras - Básico",
+    "categoryId": "cat-checkups",
+    "price": 89.9,
+    "installments": {
+      "count": 2,
+      "value": 44.95
+    },
+    "shortDescription": "O check-up reúne 7 exames laboratoriais essenciais para acompanhar a resposta do organismo durante o uso das canetas emagrecedoras",
+    "detailTitle": "O que é Check-Up Canetas Emagrecedoras - Básico?",
+    "description": "O Check-up Canetas Emagrecedoras - Básico reúne 7 exames laboratoriais essenciais para monitorar o organismo a cada 3 meses durante o tratamento. Ele avalia a resposta metabólica, os níveis de glicemia e a função hepática, oferecendo um acompanhamento prático, preventivo e seguro.",
+    "preparationSummary": "Jejum 12h",
+    "requiresPreparation": true,
+    "resultTime": "Até 5 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 12h",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "🏠",
+        "title": "Coleta flexível",
+        "desc": "No laboratório ou em domicílio"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 5 dias úteis",
+        "desc": "Resultado rápido e confiável"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Hemograma Completo, Perfil Lipídico, Glicose, Hemoglobina Glicada, TGO, TGP e GGT."
+      },
+      {
+        "question": "O que cada exame avalia?",
+        "answer": "Hemograma Completo avalia anemias e infecções. Perfil Lipídico avalia gorduras no sangue. Glicose e Hemoglobina Glicada auxiliam no controle do diabetes. TGO, TGP e GGT avaliam a função do fígado."
+      },
+      {
+        "question": "Como é realizada a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "check-up-canetas-emagrecedoras-completo",
+      "intolerancia-alimentar-a200",
+      "exame-de-intolerancia-a-lactose",
+      "exame-de-doenca-celiaca"
+    ]
+  },
+  {
+    "slug": "check-up-canetas-emagrecedoras-completo",
+    "name": "Check-Up Canetas Emagrecedoras - Completo",
+    "categoryId": "cat-checkups",
+    "price": 129.9,
+    "installments": {
+      "count": 3,
+      "value": 43.3
+    },
+    "shortDescription": "O check-up reúne 13 exames laboratoriais essenciais para acompanhar a saúde durante o tratamento.",
+    "detailTitle": "O que é o Check-Up Canetas Emagrecedoras - Completo?",
+    "description": "O check-up Canetas Emagrecedoras - Completo reúne 13 exames laboratoriais para uma avaliação profunda a cada 6 meses de uso das medicações. Além dos parâmetros metabólicos e sanguíneos, ele investiga a saúde renal, hepática, de saúde renal, hepática, de vias biliares e muscular, garantindo um acompanhamento amplo e seguro.",
+    "preparationSummary": "12h de jejum",
+    "requiresPreparation": true,
+    "resultTime": "Até 5 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "12h de jejum",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "🏠",
+        "title": "Coleta flexível",
+        "desc": "No laboratório ou em domicílio"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 5 dias úteis",
+        "desc": "Resultado rápido e confiável"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Hemograma Completo, Perfil Lipídico, Glicose, Hemoglobina Glicada, TGO, TGP, GGT, ácido Úrico, Bilirrubina Total e Frações, Fosfatase Alcalina, CPK Total, Ureia e Creatinina."
+      },
+      {
+        "question": "O que cada exame avalia?",
+        "answer": "Hemograma Completo avalia anemias e infecções. Perfil Lipídico avalia gorduras no sangue. Glicose e Hemoglobina Glicada auxiliam no controle do diabetes. TGO, TGP e GGT avaliam a função do fígado. Ácido Úrico avalia o risco de alterações metabólicas. Bilirrubina Total e Frações e Fosfatase Alcalina avaliam o fígado e as vias biliares. CPK Total avalia a saúde da massa muscular. Ureia e Creatinina avaliam a função dos rins."
+      },
+      {
+        "question": "Como é realizada a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "check-up-canetas-emagrecedoras-basico",
+      "exame-de-doenca-celiaca",
+      "exame-de-intolerancia-a-lactose",
+      "intolerancia-alimentar-a200"
+    ]
+  },
+  {
+    "slug": "sexagem-fetal",
+    "name": "Sexagem Fetal",
+    "categoryId": "cat-exames",
+    "price": 149.9,
+    "installments": {
+      "count": 3,
+      "value": 49.97
+    },
+    "shortDescription": "Descubra o sexo do seu bebê a partir da 8ª semana de gestação, com alta precisão e de forma não invasiva.",
+    "detailTitle": "O que é a Sexagem Fetal?",
+    "description": "A Sexagem Fetal detecta a presença do cromossomo Y no sangue materno, indicando se o bebê será menino ou menina. Caso o resultado seja inconclusivo, uma nova amostra poderá ser coletada após duas semanas para complementação. O exame tem alta precisão de acerto e somente pode ser feito a partir da 8ª semana da gestação.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Até 5 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Alimentação normal é recomendada"
+      },
+      {
+        "icon": "📦",
+        "title": "Coleta flexível",
+        "desc": "No laboratório ou em domicílio"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 5 dias úteis",
+        "desc": "Resultado rápido e confiável"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta do exame é simples e realizada a partir de uma amostra de sangue materno."
+      },
+      {
+        "question": "Como me preparar para o exame?",
+        "answer": "Informar a semana de gestação e a data da última menstruação (informação obrigatória no formulário); Preencher o Termo de Consentimento para Exames Genéticos que o Laboratório irá oferecer no dia da coleta."
+      },
+      {
+        "question": "Por que fazer esse exame?",
+        "answer": "Se você deseja antecipar a descoberta do sexo do seu bebê antes da ultrassonografia, a Sexagem Fetal é uma opção segura e não invasiva, permitindo um momento especial de conexão com a gestação."
+      },
+      {
+        "question": "Informações importantes",
+        "answer": "Gestantes com 15 ou 16 anos devem apresentar autorização do responsável legal, assinada em formulário próprio do laboratório. O exame não pode ser realizado em gestantes com 14 anos ou menos."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-hiv-hepatites-sifilis",
+      "combo-infeccao-urinaria",
+      "tipagem-sanguinea"
+    ]
+  },
+  {
+    "slug": "combo-saude-da-mulher",
+    "name": "Combo Saúde da Mulher",
+    "categoryId": "cat-combos",
+    "price": 199.9,
+    "installments": {
+      "count": 4,
+      "value": 49.98
+    },
+    "shortDescription": "Check-up completo feminino com 22 exames laboratoriais que avaliam sangue, metabolismo, hormônios, tireoide, rins, fígado e nutrição.",
+    "detailTitle": "O que é o Combo Saúde da Mulher?",
+    "description": "O Combo Saúde da Mulher reúne 22 exames laboratoriais que oferecem uma avaliação completa do organismo, desde parâmetros sanguíneos e metabólicos até a saúde hormonal, tireoidiana, renal, hepática e nutricional. É indicado para mulheres que desejam realizar um check-up amplo, preventivo e eficiente.",
+    "preparationSummary": "Jejum 12h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 12h",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue da paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "22 exames",
+        "desc": "Avaliação completa"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Hemograma, Colesterol Total, HDL, LDL, Triglicerídeos, Glicose, Hemoglobina Glicada, TGO, TGP, GGT, Creatinina, Ureia, Ácido Úrico, TSH, T4 Livre, Vitamina D 250H, Vitamina B12, FSH, LH, Progesterona, Estradiol e EQU."
+      },
+      {
+        "question": "O que cada exame avalia?",
+        "answer": "Hemograma avalia anemias e infecções. Colesterol Total, HDL, LDL e Triglicerídeos avaliam as gorduras no sangue. Glicose e Hemoglobina Glicada auxiliam no controle do diabetes. TGO, TGP e GGT avaliam a função do fígado. Creatinina e Ureia avaliam a função dos rins. Ácido Úrico avalia o risco de alterações metabólicas. TSH e T4 Livre avaliam a função da tireoide. Vitamina D e B12 avaliam o estado nutricional. FSH, LH, Progesterona e Estradiol avaliam os hormônios femininos. EQU avalia alterações na urina."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue da paciente."
+      },
+      {
+        "question": "Como é feito após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "exame-anti-mulleriano-avalia-a-fertilidade",
+      "teste-de-gravidez-hcg",
+      "tipagem-sanguinea",
+      "combo-dst-multi-dst-pcr"
+    ]
+  },
+  {
+    "slug": "combo-saude-do-homem",
+    "name": "Combo Saúde do Homem",
+    "categoryId": "cat-combos",
+    "price": 199.9,
+    "installments": {
+      "count": 4,
+      "value": 49.98
+    },
+    "shortDescription": "Check-up completo masculino com 19 exames laboratoriais incluindo PSA Total para monitoramento da próstata.",
+    "detailTitle": "O que é o Combo Saúde do Homem?",
+    "description": "O Combo Saúde do Homem reúne 19 exames laboratoriais que oferecem uma avaliação completa do organismo masculino, analisando sangue, metabolismo, função renal, hepática, tireoidiana e urinária, além do PSA Total, essencial para monitorar a saúde da próstata.",
+    "preparationSummary": "Jejum 12h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 12h",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "19 exames",
+        "desc": "Avaliação completa"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Hemograma completo, Colesterol Total, HDL, LDL, Triglicerídeos, Glicose, Hemoglobina Glicada, TGO, TGP, GGT, Creatinina, Ureia, Ácido Úrico, TSH, T4 Livre, Vitamina D 250H, Vitamina B12, EQU e PSA Total."
+      },
+      {
+        "question": "O que cada exame avalia?",
+        "answer": "Hemograma completo avalia anemias e infecções. Colesterol Total, HDL, LDL e Triglicerídeos avaliam as gorduras no sangue. Glicose e Hemoglobina Glicada auxiliam no controle do diabetes. TGO, TGP e GGT avaliam a função do fígado. Creatinina e Ureia avaliam a função dos rins. Ácido Úrico avalia alterações metabólicas. TSH e T4 Livre avaliam a função da tireoide. Vitamina D e B12 avaliam o estado nutricional. EQU avalia alterações na urina. PSA Total auxilia na avaliação da saúde da próstata."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente,"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-dst-multi-dst-pcr",
+      "combo-figado",
+      "toxicologico-cnh"
+    ]
+  },
+  {
+    "slug": "combo-hiv-hepatites-sifilis",
+    "name": "Combo HIV + Hepatites + Sífilis",
+    "categoryId": "cat-combos",
+    "price": 104.9,
+    "installments": {
+      "count": 2,
+      "value": 52.45
+    },
+    "shortDescription": "Rastreamento completo de HIV, Hepatites B e C e Sífilis em uma única coleta.",
+    "detailTitle": "O que é o Combo HIV + Hepatites + Sífilis?",
+    "description": "O Combo HIV 1 e HIV 2 + Hepatite B (HBSAG) + Hepatite C (HCV) + Sífilis (VDRL) é um painel completo de exames fundamental para o monitoramento e a proteção da sua saúde sexual.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "4 marcadores",
+        "desc": "HIV, Hep B, Hep C, Sífilis"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "HIV (Tipos 1 e 2): Detecta o vírus causador da AIDS, que afeta o sistema imunológico. Hepatite B (HBSAG): Verifica a presença do vírus da Hepatite B, que causa inflamação e infecção no fígado. Hepatite C (HCV): Rastreia o vírus da Hepatite C, que frequentemente leva a danos crônicos e graves no fígado. Sífilis (VDRL): É um teste de triagem para a Sífilis, uma infecção bacteriana que, se não tratada, pode evoluir para estágios graves e afetar vários órgãos."
+      },
+      {
+        "question": "Por que fazer?",
+        "answer": "Muitas ISTs são assintomáticas nas fases iniciais. O diagnóstico precoce permite tratamento adequado e previne complicações graves."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-dst-multi-dst-pcr",
+      "combo-saude-do-homem",
+      "combo-saude-da-mulher",
+      "combo-infeccao-urinaria"
+    ]
+  },
+  {
+    "slug": "combo-dst-multi-dst-pcr",
+    "name": "Combo DST (Multi DST PCR)",
+    "categoryId": "cat-combos",
+    "price": 194.9,
+    "installments": {
+      "count": 4,
+      "value": 48.73
+    },
+    "shortDescription": "Exame de alta precisão por tecnologia PCR que detecta 7 agentes causadores de ISTs em uma única coleta.",
+    "detailTitle": "O que é o Combo DST (Multi DST PCR)?",
+    "description": "O Combo DST (Multi DST PCR) é um exame de alta precisão que utiliza a tecnologia PCR para identificar rapidamente a presença do material genético de múltiplos agentes causadores de ISTs.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "🧪",
+        "title": "Urina/Citológico",
+        "desc": "Coleta de urina e/ou citológico"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "7 patógenos",
+        "desc": "Detecção múltipla por PCR"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "Chlamydia trachomatis, Mycoplasma genitalium, Mycoplasma hominis, Neisseria gonorrhoeae (Gonorreia), Trichomonas vaginalis, Ureaplasma parvum e Ureaplasma urealyticum."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de urina e/ou citológico."
+      },
+      {
+        "question": "Importante para mulheres",
+        "answer": "A coleta de urina ou de secreção vaginal devem ser realizadas somente a partir do 3º dia após o término da menstruação."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-hiv-hepatites-sifilis",
+      "combo-saude-da-mulher",
+      "combo-saude-do-homem",
+      "combo-infeccao-urinaria"
+    ]
+  },
+  {
+    "slug": "painel-viral-express-covid-e-influenza-gripes",
+    "name": "Painel Viral Express – Covid e Influenza (gripes)",
+    "categoryId": "cat-exames",
+    "price": 59.9,
+    "shortDescription": "Identifique em uma única coleta se seus sintomas gripais são causados por COVID-19 ou Influenza.",
+    "detailTitle": "O que é o Painel Viral Express – Covid e Influenza (gripes)?",
+    "description": "O Painel Viral Express – Covid e Influenza (gripes) é um exame essencial para identificar, em uma única coleta, qual vírus está causando os sintomas gripais, já que a COVID-19 e a Influenza apresentam sinais muito semelhantes.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Mesmo dia",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "🧪",
+        "title": "Swab nasal",
+        "desc": "Coleta nasofaringe/orofaringe"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Mesmo dia",
+        "desc": "Resultado no mesmo dia"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é feita pelo Swab nasofaringe/orofaringe (nariz e garganta). Método: Imunocromatografia (teste rápido)."
+      },
+      {
+        "question": "Dica importante",
+        "answer": "Caso tenha suspeita de Covid-19, use máscara em locais públicos para proteger as pessoas ao seu redor."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "painel-viral-completo-infeccoes-respiratorias",
+      "painel-viral-essencial-gripes-e-covid",
+      "exame-de-vitaminas-b12-c-e-d",
+      "covid-swab-nasal-antigeno"
+    ]
+  },
+  {
+    "slug": "painel-viral-essencial-gripes-e-covid",
+    "name": "Painel Viral Essencial – Gripes e Covid",
+    "categoryId": "cat-exames",
+    "price": 209.9,
+    "installments": {
+      "count": 4,
+      "value": 52.48
+    },
+    "shortDescription": "Painel ampliado para detecção de vírus respiratórios incluindo gripes e COVID-19.",
+    "detailTitle": "O que é o Painel Viral Essencial?",
+    "description": "O Painel Viral Essencial é um exame de alta precisão que utiliza a tecnologia RT-PCR para identificar, em uma única amostra, os principais vírus responsáveis pelas síndromes respiratórias comuns, incluindo a gripe e a COVID-19.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "🧪",
+        "title": "Swab nasal",
+        "desc": "Coleta nasofaringe/orofaringe"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "Painel ampliado",
+        "desc": "Maior abrangência de vírus"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é feita pelo Swab nasofaringe/orofaringe (nariz e garganta)."
+      },
+      {
+        "question": "Quando devo fazer o exame?",
+        "answer": "É recomendado para quem apresenta sintomas respiratórios como tosse, febre, dor de garganta e deseja identificar o vírus causador."
+      },
+      {
+        "question": "O que o exame detecta?",
+        "answer": "Covid-19 (SARS-CoV-2); Vírus Sincicial Respiratório (HRSV A e B); Influenza A (H1N1 e H3N2); Influenza B"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "painel-viral-completo-infeccoes-respiratorias",
+      "painel-viral-express-covid-e-influenza-gripes",
+      "covid-swab-nasal-antigeno",
+      "exame-de-vitaminas-b12-c-e-d"
+    ]
+  },
+  {
+    "slug": "painel-viral-completo-infeccoes-respiratorias",
+    "name": "Painel Viral Completo – Infecções Respiratórias",
+    "categoryId": "cat-exames",
+    "price": 1049.9,
+    "installments": {
+      "count": 4,
+      "value": 262.48
+    },
+    "shortDescription": "Painel completo de infecções respiratórias com detecção abrangente dos principais vírus e bactérias.",
+    "detailTitle": "O que é o Painel Viral Completo – 24 Patógenos?",
+    "description": "O Painel Viral Completo – 24 Patógenos é o exame mais avançado para diagnosticar a causa exata de sintomas respiratórios (como tosse, febre, dor de garganta, coriza ou dificuldade para respirar).",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "🧪",
+        "title": "Swab nasal",
+        "desc": "Coleta nasofaringe/orofaringe"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "Painel completo",
+        "desc": "Detecção máxima de patógenos"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é feita pelo Swab nasofaringe/orofaringe (nariz e garganta)."
+      },
+      {
+        "question": "Para quem é indicado?",
+        "answer": "Para quem apresenta sintomas respiratórios e deseja o diagnóstico mais completo possível."
+      },
+      {
+        "question": "O que o exame detecta?",
+        "answer": "SARS-CoV-2; Coronavírus 229E, NL63, HKU1, 0C43; Vírus Sincicial Respiratório A e B; Bocavírus; Influenza A; Influenza A H1N1 e H3N2; Influenza B; Adenovírus; Parainfluenza 1, 2, 3, 4; Metapneumovírus A e B; Enterovírus e Rinovírus; Bordetella pertussis e Bordetella parapertussis; Mycoplasma pneumoniae."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "covid-swab-nasal-antigeno",
+      "painel-viral-essencial-gripes-e-covid",
+      "painel-viral-express-covid-e-influenza-gripes",
+      "exame-dengue-ns1-do-1-ao-3-dia-antigeno"
+    ]
+  },
+  {
+    "slug": "teste-de-gravidez-hcg",
+    "name": "Teste de Gravidez – HCG",
+    "categoryId": "cat-testes",
+    "price": 35.9,
+    "shortDescription": "Confirme sua gestação com o exame de sangue que detecta o hormônio hCG com até 99% de confiabilidade.",
+    "detailTitle": "O que é o Teste de Gravidez – Qualitativo?",
+    "description": "O teste de gravidez qualitativo é recomendado para mulheres que desejam saber se estão grávidas. Pode ser feito a partir do primeiro dia de atraso menstrual ou 10 dias após a relação sexual sem proteção.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue simples"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "✅",
+        "title": "99% de acerto",
+        "desc": "Alta confiabilidade"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue da paciente,"
+      },
+      {
+        "question": "Qual o benefício desse exame?",
+        "answer": "Confiabilidade: O exame de gravidez qualitativo é um método confiável para detectar gravidez, com uma taxa de acerto de até 99%."
+      },
+      {
+        "question": "O que fazer com o resultado?",
+        "answer": "Se positivo, consulte um médico para confirmar a gravidez e iniciar o acompanhamento pré-natal. Se negativo, mas você ainda acredita que pode estar grávida, repita o exame em alguns dias."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "sexagem-fetal",
+      "tipagem-sanguinea",
+      "combo-dst-multi-dst-pcr",
+      "combo-hiv-hepatites-sifilis"
+    ]
+  },
+  {
+    "slug": "toxicologico-cnh",
+    "name": "Toxicológico CNH",
+    "categoryId": "cat-exames",
+    "price": 130.0,
+    "installments": {
+      "count": 3,
+      "value": 43.33
+    },
+    "shortDescription": "Exame toxicológico obrigatório para CNH C, D e E, com janela de detecção de até 90 dias para cabelos e 180 para pelos corporais.",
+    "detailTitle": "O que é o Toxicológico?",
+    "description": "O exame toxicológico identifica o uso de substâncias psicoativas com janela de detecção de até 90 dias. A coleta é feita a partir de amostras de cabelo ou pelos corporais.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "✂️",
+        "title": "Cabelo/Pelos",
+        "desc": "Coleta de cabelo ou pelos"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🏢",
+        "title": "DENATRAN",
+        "desc": "Unidades credenciadas"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como me preparar para o exame?",
+        "answer": "CABELO: O comprimento do cabelo deve ter no mínimo 4 cm. Caso não tenha o comprimento, a coleta deverá ser direcionada para os pelos corporais."
+      },
+      {
+        "question": "Quem deve realizar o exame?",
+        "answer": "Quem vai tirar ou renovar a CNH C, D ou E; quem exerce atividade remunerada com CNH A ou B; motoristas profissionais, caminhoneiros, motoboys ou motoristas de app; quem precisa apresentar em concursos públicos ou judicialmente."
+      },
+      {
+        "question": "O que o exame detecta?",
+        "answer": "O exame pesquisa uma ampla variedade de substâncias, incluindo as classes de Anfetaminas (como Metanfetamina e Ecstasy/MDMA), Canabinoides (como Maconha/THC), Cocaína e derivados (como Crack), além de Opiáceos (como Morfina e Heroína), e inibidores de apetite (como Anfepramona, Femproporex e Mazindol)."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-saude-do-homem",
+      "tipagem-sanguinea",
+      "exame-de-intolerancia-a-lactose"
+    ]
+  },
+  {
+    "slug": "intolerancia-alimentar-a200",
+    "name": "Intolerância Alimentar – A200",
+    "categoryId": "cat-exames",
+    "price": 990.0,
+    "installments": {
+      "count": 4,
+      "value": 247.5
+    },
+    "shortDescription": "Análise laboratorial que mede os níveis de IgG em resposta a até 200 tipos de alimentos.",
+    "detailTitle": "O que é o A200?",
+    "description": "O A200 é uma teste laboratorial abrangente, essencial para quem busca compreender a origem de desconfortos persistentes que afetam a qualidade de vida, ele mede os níveis de Imunoglobulina G (IgG) no sangue em resposta a até 200 tipos de alimentos e aditivos diferentes, incluindo peixes, carnes, vegetais, frutas e cereais.",
+    "preparationSummary": "Jejum 4h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 4h",
+        "desc": "Recomendado, não obrigatório"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "200 alimentos",
+        "desc": "Análise abrangente"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "Identifica até 200 alimentos que provocam reação de IgG. Resultado ideal para nutricionista criar plano alimentar sob medida."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "exame-de-intolerancia-a-lactose",
+      "exame-de-doenca-celiaca",
+      "exame-de-vitaminas-b12-c-e-d",
+      "check-up-canetas-emagrecedoras-completo"
+    ]
+  },
+  {
+    "slug": "exame-de-intolerancia-a-lactose",
+    "name": "Exame de Intolerância à Lactose",
+    "categoryId": "cat-exames",
+    "price": 145.9,
+    "installments": {
+      "count": 3,
+      "value": 48.63
+    },
+    "shortDescription": "Descubra se você tem intolerância à lactose com exame laboratorial preciso.",
+    "detailTitle": "O que é o Exame de Intolerância à Lactose?",
+    "description": "O exame avalia a capacidade do organismo de digerir a lactose, o açúcar presente no leite e derivados.",
+    "preparationSummary": "Sem jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Não é necessário jejum",
+        "desc": ""
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🥛",
+        "title": "Lactose",
+        "desc": "Avalia digestão do açúcar do leite"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que é a intolerância à lactose?",
+        "answer": "Incapacidade do organismo de digerir a lactose adequadamente, causando inchaço, gases, cólicas e diarreia."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "intolerancia-alimentar-a200",
+      "combo-saude-do-homem",
+      "combo-saude-da-mulher",
+      "exame-de-doenca-celiaca"
+    ]
+  },
+  {
+    "slug": "exame-de-doenca-celiaca",
+    "name": "Exame de Doença Celíaca",
+    "categoryId": "cat-exames",
+    "price": 209.9,
+    "installments": {
+      "count": 4,
+      "value": 52.48
+    },
+    "shortDescription": "Investigue se seus desconfortos são causados pela doença celíaca com exame de sangue preciso.",
+    "detailTitle": "O que é o Exame de Doença Celíaca?",
+    "description": "O Exame de Doença Celíaca investiga uma condição autoimune desencadeada pela ingestão de glúten, encontrado no trigo, centeio e cevada.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Até 7 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Alimentação normal antes da coleta"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 7 dias úteis",
+        "desc": "Resultado rápido"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "O que é a Doença Celíaca?",
+        "answer": "Condição autoimune que afeta o intestino delgado quando há ingestão de glúten, causando dor abdominal, diarreia, fadiga e problemas nutricionais."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "intolerancia-alimentar-a200",
+      "exame-de-intolerancia-a-lactose",
+      "combo-acucar-no-sangue",
+      "combo-gordura-no-sangue"
+    ]
+  },
+  {
+    "slug": "teste-de-paternidade-pai-mae-e-filho-a-ou-pai-e-filho-a",
+    "name": "Teste de Paternidade – (Pai, Mãe e Filho (a) ou Pai e Filho (a)",
+    "categoryId": "cat-testes",
+    "price": 314.9,
+    "installments": {
+      "count": 4,
+      "value": 78.73
+    },
+    "shortDescription": "Exame de DNA de alta precisão para determinar o vínculo genético de filiação",
+    "detailTitle": "O que é o Teste de Paternidade?",
+    "description": "O Teste de Paternidade é o exame de DNA mais completo para determinar o vínculo genético entre a criança e o suposto pai. Disponível nos formatos Trio e Duo.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🧬",
+        "title": "DNA",
+        "desc": "Alta precisão genética"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como funciona o exame?",
+        "answer": "Compara os perfis genéticos da Criança, Mãe biológica e Suposto pai. Também disponível no formato Duo (apenas Suposto Pai e Filho)."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "teste-de-gravidez-hcg",
+      "tipagem-sanguinea",
+      "combo-hiv-hepatites-sifilis",
+      "combo-dst-multi-dst-pcr"
+    ]
+  },
+  {
+    "slug": "tipagem-sanguinea",
+    "name": "Tipagem Sanguínea",
+    "categoryId": "cat-exames",
+    "price": 10.5,
+    "shortDescription": "Descubra seu tipo sanguíneo e fator Rh com exame simples e indolor.",
+    "detailTitle": "O que é a Tipagem Sanguínea?",
+    "description": "A tipagem sanguínea identifica o seu tipo de sangue e fator Rh, baseada na presença ou ausência de antígenos nas hemácias.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Coleta simples e indolor"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🩸",
+        "title": "Tipo + Rh",
+        "desc": "Identifica grupo e fator"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Por que é importante saber seu tipo sanguíneo?",
+        "answer": "Emergências e transfusões: Agiliza atendimento e pode salvar sua vida. Gravidez e Fator Rh: Compatibilidade necessária para evitar doença hemolítica do recém-nascido."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-saude-do-homem",
+      "exame-de-intolerancia-a-lactose",
+      "exame-de-doenca-celiaca"
+    ]
+  },
+  {
+    "slug": "exame-de-vitaminas-b12-c-e-d",
+    "name": "Exame de Vitaminas | B12, C e D",
+    "categoryId": "cat-exames",
+    "price": 114.9,
+    "installments": {
+      "count": 2,
+      "value": 57.45
+    },
+    "shortDescription": "Avalie os níveis das vitaminas B12, C e D, essenciais para energia, imunidade e saúde óssea.",
+    "detailTitle": "O que é o Exame de Vitaminas | B12, C e D?",
+    "description": "O exame de Vitaminas B12, C e D avalia os níveis dessas vitaminas essenciais. B12 para sistema nervoso, C para imunidade e D para saúde óssea.",
+    "preparationSummary": "Jejum 4 horas",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 4 horas",
+        "desc": "Necessário jejum de 4 horas"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue simples"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "3 vitaminas",
+        "desc": "B12, C e D em um único exame"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que cada vitamina avalia?",
+        "answer": "Vitamina B12: sistema nervoso e células sanguíneas. Vitamina C: imunidade e cicatrização. Vitamina D: absorção de cálcio e saúde óssea."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-anemia-hemograma-ferro",
+      "combo-tireoide",
+      "combo-acucar-no-sangue",
+      "combo-gordura-no-sangue"
+    ]
+  },
+  {
+    "slug": "combo-acucar-no-sangue",
+    "name": "Combo Açúcar no Sangue",
+    "categoryId": "cat-combos",
+    "price": 31.9,
+    "shortDescription": "Avaliação completa dos níveis de açúcar no sangue com Glicose e Hemoglobina Glicada.",
+    "detailTitle": "O que é o Combo Açúcar no Sangue?",
+    "description": "Combo para verificar o controle dos níveis de açúcar no sangue, principal ferramenta para diagnóstico e monitoramento do diabetes.",
+    "preparationSummary": "Jejum 8h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 8h",
+        "desc": "Jejum de 8 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "📊",
+        "title": "2 marcadores",
+        "desc": "Glicose + Hemoglobina Glicada"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "Diagnóstico duplo: Glicose e Hemoglobina Glicada."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observações",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-do-homem",
+      "combo-saude-da-mulher",
+      "exame-de-doenca-celiaca",
+      "exame-de-intolerancia-a-lactose"
+    ]
+  },
+  {
+    "slug": "combo-anemia-hemograma-ferro",
+    "name": "Combo Anemia | Hemograma + Ferro",
+    "categoryId": "cat-combos",
+    "price": 25.9,
+    "shortDescription": "Diagnóstico e acompanhamento de anemia com Hemograma e dosagem de Ferro.",
+    "detailTitle": "O que é o Combo Anemia| Hemograma + Ferro?",
+    "description": "Avaliação direcionada para diagnóstico e rastreio da Anemia, com Hemograma e dosagem de Ferro.",
+    "preparationSummary": "Jejum 8h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 8h",
+        "desc": "Jejum de 8 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Coleta de manhã"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "2 exames",
+        "desc": "Hemograma + Ferro"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "Hemograma e Ferro."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-do-homem",
+      "exame-de-vitaminas-b12-c-e-d",
+      "combo-saude-da-mulher",
+      "combo-tireoide"
+    ]
+  },
+  {
+    "slug": "combo-figado",
+    "name": "Combo Fígado",
+    "categoryId": "cat-combos",
+    "price": 94.9,
+    "installments": {
+      "count": 2,
+      "value": 47.75
+    },
+    "shortDescription": "Este combo de exames é uma avaliação completa e detalhada da saúde e do funcionamento do seu fígado.",
+    "detailTitle": "O que é o Combo Fígado?",
+    "description": "Avaliação completa do fígado com TGO, TGP, FAL, GGT, Bilirrubina total e frações, e Ferritina.",
+    "preparationSummary": "Jejum 4h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 4h",
+        "desc": "Recomendado, não obrigatório"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "6 marcadores",
+        "desc": "Avaliação hepática completa"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "TGO, TGP, Fosfatase Alcalina, GGT, Bilirrubina total e frações, e Ferritina."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-do-homem",
+      "combo-saude-da-mulher",
+      "combo-rim-creatinina-e-ureia",
+      "combo-infeccao-urinaria"
+    ]
+  },
+  {
+    "slug": "combo-gordura-no-sangue",
+    "name": "Combo Gordura no Sangue",
+    "categoryId": "cat-combos",
+    "price": 52.9,
+    "shortDescription": "Análise completa do perfil lipídico com Colesterol Total, HDL, LDL e Triglicerídeos.",
+    "detailTitle": "O que é o Combo Gordura no Sangue?",
+    "description": "Análise completa do perfil lipídico, essencial para avaliar o risco de doenças cardiovasculares como infartos e AVCs.",
+    "preparationSummary": "Jejum 12h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 12h",
+        "desc": "Jejum de 12 horas necessário"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "❤️",
+        "title": "Saúde cardíaca",
+        "desc": "Prevenção cardiovascular"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "Colesterol Total, suas frações (HDL e LDL) e Triglicerídeos."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-tireoide",
+      "combo-acucar-no-sangue",
+      "combo-anemia-hemograma-ferro",
+      "combo-rim-creatinina-e-ureia"
+    ]
+  },
+  {
+    "slug": "combo-infeccao-urinaria",
+    "name": "Combo Infecção Urinária",
+    "categoryId": "cat-combos",
+    "price": 51.9,
+    "shortDescription": "Diagnóstico completo de infecção urinária com identificação do agente causador.",
+    "detailTitle": "O que é o Combo Infecção Urinária?",
+    "description": "O Combo Infecção Urinária inclui o EAS (Elementos Anormais do Sedimento) ou urina tipo I e a Urocultura com TSA (Teste de Sensibilidade aos Antimicrobianos), é um combo fundamental para diagnosticar infecções do trato urinário.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "🧪",
+        "title": "Coleta de urina",
+        "desc": "Amostra de urina do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "Combo completo",
+        "desc": "Diagnóstico e identificação"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quando devo fazer esse exame?",
+        "answer": "Indicado para quem apresenta dor ou ardência ao urinar, necessidade frequente de urinar, urgência urinária, dor pélvica ou na região lombar."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de urina do paciente."
+      },
+      {
+        "question": "A menstruação interfere nos resultados do exame de urina?",
+        "answer": "A menstruação pode sim interferir nos resultados do exame de urina, causando alterações artificiais como sangue, proteínas ou células que não indicariam uma condição real do trato urinário. A forma mais segura de garantir resultados confiáveis é aguardar pelo menos 48 horas após o fim do fluxo menstrual. Quando isso não for possível, é essencial tomar cuidados extras na coleta e informar o médico e o laboratório sobre a situação"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-saude-do-homem",
+      "combo-hiv-hepatites-sifilis",
+      "combo-dst-multi-dst-pcr"
+    ]
+  },
+  {
+    "slug": "combo-rim-creatinina-e-ureia",
+    "name": "Combo Rim | Creatinina e Ureia",
+    "categoryId": "cat-combos",
+    "price": 15.9,
+    "shortDescription": "Avaliação da função renal com Creatinina e Ureia.",
+    "detailTitle": "O que é o Combo Rim | Creatinina e Ureia?",
+    "description": "Combo para avaliar a função renal, verificando quão bem seus rins filtram o sangue e eliminam resíduos.",
+    "preparationSummary": "Jejum 4h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 4h",
+        "desc": "Recomendado, não obrigatório"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "2 marcadores",
+        "desc": "Creatinina + Ureia"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que detecta?",
+        "answer": "Creatinina e Ureia."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-figado",
+      "combo-tireoide",
+      "combo-infeccao-urinaria",
+      "combo-gordura-no-sangue"
+    ]
+  },
+  {
+    "slug": "combo-tireoide",
+    "name": "Combo Tireoide",
+    "categoryId": "cat-combos",
+    "price": 99.9,
+    "installments": {
+      "count": 2,
+      "value": 49.95
+    },
+    "shortDescription": "Avaliação completa da tireoide com TSH, T4 Livre, T3 e T4 para diagnóstico de disfunções.",
+    "detailTitle": "O que é o Combo Tireoide?",
+    "description": "Combo de exames para avaliação completa da função tireoidiana, essencial para diagnosticar hipotireoidismo e hipertireoidismo.",
+    "preparationSummary": "Jejum 4h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 4h",
+        "desc": "Recomendado, não obrigatório"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "4 marcadores",
+        "desc": "TSH, T4L, T3 e T4"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que é detecta?",
+        "answer": "TSH, T4 Livre, T3 e T4"
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a coleta?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-saude-do-homem",
+      "combo-anemia-hemograma-ferro",
+      "combo-infeccao-urinaria"
+    ]
+  },
+  {
+    "slug": "combo-da-nutri-clau-faustino",
+    "name": "Combo da Nutri: Clau Faustino",
+    "categoryId": "cat-combos",
+    "price": 157.9,
+    "installments": {
+      "count": 3,
+      "value": 52.63
+    },
+    "shortDescription": "10 exames essenciais com curadoria da Nutricionista Clau Faustino para avaliar seu estado nutricional.",
+    "detailTitle": "O que é o Combo Nutri Clau Faustino?",
+    "description": "O Combo da Nutri: Clau Faustino é um conjunto de exames essenciais para avaliar seu estado nutricional e metabólico, com a curadoria de uma especialista renomada.",
+    "preparationSummary": "Jejum 8-12h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 8-12h",
+        "desc": "Jejum recomendado"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Coleta entre 7h e 9h"
+      },
+      {
+        "icon": "🔬",
+        "title": "10 exames",
+        "desc": "Avaliação nutricional completa"
+      },
+      {
+        "icon": "👩‍⚕️",
+        "title": "Nutri parceira",
+        "desc": "Consulta com desconto"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quais exames estão inclusos?",
+        "answer": "Colesterol HDL e LDL, Glicose, TGO, TGP, Vitamina D, B12, Cortisol, Ureia e Creatinina."
+      },
+      {
+        "question": "Orientações para a coleta",
+        "answer": "Jejum de 8h a 12h. Coleta preferencialmente entre 7h e 9h da manhã."
+      },
+      {
+        "question": "Vantagem exclusiva",
+        "answer": "Desconto especial para consulta com a Nutricionista Claudia Faustino da Clínica Açores por R$ 250,00. Atendimento online ou presencial em Passo Fundo."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-anemia-hemograma-ferro",
+      "exame-de-vitaminas-b12-c-e-d",
+      "exame-de-intolerancia-a-lactose",
+      "combo-acucar-no-sangue"
+    ]
+  },
+  {
+    "slug": "covid-swab-nasal-antigeno",
+    "name": "COVID – (Swab Nasal – Antígeno)",
+    "categoryId": "cat-testes",
+    "price": 57.9,
+    "shortDescription": "Diagnóstico rápido de COVID-19 por teste de antígeno com resultado no mesmo dia.",
+    "detailTitle": "O que é o COVID – (Swab Nasal – Antígeno)?",
+    "description": "O Teste de Antígeno para COVID-19 é um exame para o diagnóstico rápido da infecção ativa pelo vírus SARS-CoV-2, detectando o próprio vírus em sua fase de replicação ativa.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Mesmo dia",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "🧪",
+        "title": "Swab nasal",
+        "desc": "Coleta nasofaringe/orofaringe"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Mesmo dia",
+        "desc": "Resultado no mesmo dia"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é feita com uma única amostra de SWAB nasofaringe/orofaringe."
+      },
+      {
+        "question": "Dica importante",
+        "answer": "Caso tenha suspeita de Covid-19, use máscara em locais públicos para proteger as pessoas ao seu redor."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "painel-viral-essencial-gripes-e-covid",
+      "painel-viral-completo-infeccoes-respiratorias",
+      "painel-viral-express-covid-e-influenza-gripes",
+      "exame-dengue-igg-e-igm-apos-o-3-dia-anticorpo"
+    ]
+  },
+  {
+    "slug": "exame-anti-mulleriano-avalia-a-fertilidade",
+    "name": "Exame Anti-mulleriano – Avalia a fertilidade",
+    "categoryId": "cat-exames",
+    "price": 209.9,
+    "installments": {
+      "count": 4,
+      "value": 52.48
+    },
+    "shortDescription": "Avalie sua reserva ovariana e fertilidade com o exame Anti-Mulleriano.",
+    "detailTitle": "O que é o Exame Anti-Mulleriano (AMH)?",
+    "description": "O exame Anti-Mulleriano (AMH) é o principal marcador da reserva ovariana, essencial para planejamento de maternidade ou investigação de infertilidade.",
+    "preparationSummary": "Jejum de 4h aconselhável",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Aconselhável",
+        "desc": "4h de jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue simples"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "Fertilidade",
+        "desc": "Avalia reserva ovariana"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "O que exame avalia?",
+        "answer": "Avalia a reserva ovariana (quantidade de óvulos disponíveis). Níveis baixos indicam menor fertilidade, níveis elevados podem sugerir síndrome dos ovários policísticos."
+      },
+      {
+        "question": "Quando devo fazer?",
+        "answer": "O exame é indicado para mulheres que estão planejando a maternidade, investigando possíveis causas de infertilidade ou que desejam avaliar sua reserva ovariana."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-da-mulher",
+      "combo-hiv-hepatites-sifilis",
+      "combo-dst-multi-dst-pcr",
+      "teste-de-gravidez-hcg"
+    ]
+  },
+  {
+    "slug": "exame-de-espermograma",
+    "name": "Exame de Espermograma",
+    "categoryId": "cat-exames",
+    "price": 83.9,
+    "installments": {
+      "count": 2,
+      "value": 41.95
+    },
+    "shortDescription": "Avaliação completa da saúde e capacidade reprodutiva masculina.",
+    "detailTitle": "O que é o Exame Espermograma?",
+    "description": "O Espermograma é o principal exame para avaliar a saúde reprodutiva masculina, analisando quantidade e qualidade dos espermatozoides.",
+    "preparationSummary": "Abstinência sexual de 2 a 7 dias",
+    "requiresPreparation": true,
+    "resultTime": "Até 5 dias úteis",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não precisa de jejum alimentar"
+      },
+      {
+        "icon": "📅",
+        "title": "Abstinência 2-7 dias",
+        "desc": "Abstinência sexual necessária"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Até 5 dias úteis",
+        "desc": "Resultado rápido"
+      },
+      {
+        "icon": "📋",
+        "title": "Agendar",
+        "desc": "Agendamento"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como me preparar?",
+        "answer": "Abstinência sexual de 2 a 7 dias antes da coleta para resultados mais precisos. Evite álcool e cafeína no período que antecede. Mas não se faz necessário jejum de alimentos. É recomendável que o paciente urine antes do exame. Fazer a higiene das mãos e do pênis com água e sabonete antes da obtenção da amostra."
+      },
+      {
+        "question": "O que detecta?",
+        "answer": "Concentração, motilidade, morfologia dos espermatozoides, volume do ejaculado, pH, viscosidade e tempo de liquefação."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-saude-do-homem",
+      "exame-psa-total-cancer-de-prostata",
+      "combo-tireoide",
+      "teste-de-paternidade-pai-mae-e-filho-a-ou-pai-e-filho-a"
+    ]
+  },
+  {
+    "slug": "exame-de-glicose-acucar-no-sangue",
+    "name": "Exame de Glicose – Açúcar no Sangue",
+    "categoryId": "cat-exames",
+    "price": 9.9,
+    "shortDescription": "Avalie os níveis de açúcar no sangue para diagnóstico e monitoramento de diabetes.",
+    "detailTitle": "O que é o Exame de Glicose?",
+    "description": "O Exame de Glicose, também conhecido como Glicemia em Jejum, é um teste simples e fundamental para medir a quantidade de açúcar (glicose) que está circulando no sangue.",
+    "preparationSummary": "Jejum 8h",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Jejum 8h",
+        "desc": "Confira especificações"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue simples"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Precisa de jejum?",
+        "answer": "O jejum é necessário sim. Para crianças – no mínimo de 4 horas ou conforme orientação médica | Para adultos – 8 horas / Observação importante: O jejum não deverá ultrapassar 14 horas"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "combo-acucar-no-sangue",
+      "combo-saude-da-mulher",
+      "combo-saude-do-homem",
+      "combo-infeccao-urinaria"
+    ]
+  },
+  {
+    "slug": "exame-psa-total-cancer-de-prostata",
+    "name": "Exame PSA Total – Câncer de Próstata",
+    "categoryId": "cat-exames",
+    "price": 59.9,
+    "shortDescription": "Exame essencial para monitorar a saúde da próstata e rastreamento do câncer de próstata.",
+    "detailTitle": "O que é o PSA Total?",
+    "description": "O PSA Total mede os níveis do Antígeno Prostático Específico no sangue, sendo o principal exame de rastreamento para o câncer de próstata.",
+    "preparationSummary": "Jejum de 4h aconselhável",
+    "requiresPreparation": true,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Aconselhável",
+        "desc": "4h de jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue simples"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "🔬",
+        "title": "Próstata",
+        "desc": "Rastreamento essencial"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Para que serve?",
+        "answer": "Principal exame de rastreamento para o câncer de próstata. Níveis elevados podem indicar alterações que necessitam investigação."
+      },
+      {
+        "question": "Quem deve fazer?",
+        "answer": "Recomendado para homens a partir dos 50 anos (ou 45 anos para grupos de risco)."
+      },
+      {
+        "question": "Especificações para a coleta - IMPORTANTE",
+        "answer": "Nas situações abaixo recomenda-se aguardar o tempo indicado antes da coleta do material: – Após relação sexual com ejaculação, aguardar 2 dias; – Após prática de ciclismo/equitação, aguardar 2 dias; – Após cateterismo/sondagem uretral, aguardar 3 dias; – Após toque retal/prostático, aguardar 3 dias; – Após uso de supositório, aguardar 3 dias; – Após Ultra-sonografia transretal, aguardar 7 dias; – Após colonoscopia, aguardar 15 dias; – Após massagem prostática, aguardar 6 semanas; – Após biópsia prostática, aguardar 6 semanas"
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "toxicologico-cnh",
+      "exame-de-espermograma",
+      "combo-saude-do-homem",
+      "combo-hiv-hepatites-sifilis"
+    ]
+  },
+  {
+    "slug": "exame-dengue-igg-e-igm-apos-o-3-dia-anticorpo",
+    "name": "Exame Dengue IGG e IGM – Após o 3º dia (Anticorpo)",
+    "categoryId": "cat-exames",
+    "price": 62.9,
+    "shortDescription": "Detecção de dengue após o 3º dia de sintomas através dos anticorpos IgG e IgM.",
+    "detailTitle": "O que é o Exame Dengue IGG e IGM – Após o 3º dia (Anticorpo)?",
+    "description": "Detecta anticorpos produzidos em resposta à dengue. IgM indica infecção recente e IgG indica infecção anterior ou recuperação.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "⏱️",
+        "title": "Após 3º dia",
+        "desc": "Realizar após o terceiro dia"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quando fazer?",
+        "answer": "Após o 3º dia de sintomas, quando os anticorpos IgM e IgG começam a ser produzidos."
+      },
+      {
+        "question": "Diferença para NS1?",
+        "answer": "NS1 detecta o vírus (1º ao 3º dia). IgG/IgM detecta anticorpos (após o 3º dia). São complementares."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observação",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "exame-dengue-ns1-do-1-ao-3-dia-antigeno",
+      "painel-viral-essencial-gripes-e-covid",
+      "painel-viral-completo-infeccoes-respiratorias",
+      "covid-swab-nasal-antigeno"
+    ]
+  },
+  {
+    "slug": "exame-dengue-ns1-do-1-ao-3-dia-antigeno",
+    "name": "Exame Dengue NS1 – Do 1º ao 3º dia (Antígeno)",
+    "categoryId": "cat-exames",
+    "price": 62.9,
+    "shortDescription": "Detecção precoce da dengue do 1º ao 3º dia de sintomas através do antígeno NS1.",
+    "detailTitle": "O que é o Exame Dengue NS1 – Do 1º ao 3º dia (Antígeno)?",
+    "description": "A NS1 é um marcador de infecção pelo vírus da dengue que permite detecção precoce, 24 horas após o início dos sintomas.",
+    "preparationSummary": "Sem Jejum",
+    "requiresPreparation": false,
+    "resultTime": "Consulte o prazo",
+    "infoCards": [
+      {
+        "icon": "🍽️",
+        "title": "Sem Jejum",
+        "desc": "Não é necessário jejum"
+      },
+      {
+        "icon": "💉",
+        "title": "Coleta de sangue",
+        "desc": "Amostra de sangue do paciente"
+      },
+      {
+        "icon": "📋",
+        "title": "Sem pedido médico",
+        "desc": "Não precisa de requisição"
+      },
+      {
+        "icon": "⏱️",
+        "title": "1º ao 3º dia",
+        "desc": "Realizar nos primeiros dias"
+      }
+    ],
+    "faqItems": [
+      {
+        "question": "Quando fazer?",
+        "answer": "Do primeiro ao terceiro dia após o início dos sintomas para maior eficácia."
+      },
+      {
+        "question": "Como é feita a coleta?",
+        "answer": "A coleta é realizada com uma amostra de sangue do paciente."
+      },
+      {
+        "question": "Como funciona após a compra?",
+        "answer": "Após a compra em nosso site, o comprovante é enviado para o e-mail cadastrado. Basta apresentá-lo na recepção do laboratório no momento da coleta. Você tem 90 dias após a compra para realizar a coleta do exame."
+      },
+      {
+        "question": "Observações",
+        "answer": "Ao adquirir mais de um combo, alguns exames podem se repetir. Como os valores são promocionais, não haverá reembolso."
+      }
+    ],
+    "relatedIds": [
+      "exame-dengue-igg-e-igm-apos-o-3-dia-anticorpo",
+      "painel-viral-essencial-gripes-e-covid",
+      "painel-viral-completo-infeccoes-respiratorias",
+      "painel-viral-express-covid-e-influenza-gripes"
+    ]
+  }
+]

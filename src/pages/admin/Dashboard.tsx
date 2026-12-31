@@ -98,7 +98,7 @@ export default function Dashboard() {
           </div>
         </Panel>
 
-        <Panel title="Exames mais vendidos" description="Unidades no período" actions={<Link to="/admin/financeiro" className="text-xs font-semibold text-brand-700 hover:underline">Ver financeiro</Link>}>
+        <Panel title="Exames mais vendidos" description="Unidades no período" actions={<Link to="/ialabadmin/financeiro" className="text-xs font-semibold text-brand-700 hover:underline">Ver financeiro</Link>}>
           {data.top.length === 0 ? (
             <p className="py-10 text-center text-sm text-ink-400">Sem vendas no período.</p>
           ) : (
@@ -195,7 +195,7 @@ export default function Dashboard() {
               const pct = k.orders ? (s.count / k.orders) * 100 : 0
               return (
                 <li key={s.status}>
-                  <Link to={`/admin/pedidos?status=${s.status}`} className="group block">
+                  <Link to={`/ialabadmin/pedidos?status=${s.status}`} className="group block">
                     <div className="flex items-center justify-between text-[13px]">
                       <span className="flex items-center gap-2 text-ink-700 group-hover:text-ink-900">
                         <span className={cn('h-2 w-2 rounded-full', STATUS_META[s.status].dot)} />
@@ -264,14 +264,14 @@ export default function Dashboard() {
         </Panel>
       </div>
 
-      <Panel className="mt-6" title="Pedidos recentes" actions={<Link to="/admin/pedidos" className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline">Ver todos <ArrowRight className="h-3.5 w-3.5" /></Link>} bodyClassName="p-0">
+      <Panel className="mt-6" title="Pedidos recentes" actions={<Link to="/ialabadmin/pedidos" className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline">Ver todos <ArrowRight className="h-3.5 w-3.5" /></Link>} bodyClassName="p-0">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <tbody className="divide-y divide-ink-100">
               {recent.map((o) => (
                 <tr key={o.id} className="transition hover:bg-ink-50/60">
                   <td className="px-5 py-3">
-                    <Link to={`/admin/pedidos/${o.id}`} className="tabular font-bold text-ink-900 hover:text-brand-700">
+                    <Link to={`/ialabadmin/pedidos/${o.id}`} className="tabular font-bold text-ink-900 hover:text-brand-700">
                       {o.number}
                     </Link>
                     {!o.seeded && <span className="ml-2 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">LOJA</span>}

@@ -80,8 +80,8 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
 
-          <Route path="admin/login" element={<AdminLogin />} />
-          <Route path="admin" element={<AdminLayout />}>
+          <Route path="ialabadmin/login" element={<AdminLogin />} />
+          <Route path="ialabadmin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="pedidos" element={<AdminOrders />} />
             <Route path="pedidos/:id" element={<AdminOrderDetail />} />

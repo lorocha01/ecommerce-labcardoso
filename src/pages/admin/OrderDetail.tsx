@@ -34,7 +34,7 @@ export default function AdminOrderDetail() {
   if (!order)
     return (
       <Panel>
-        <EmptyState icon={Hash} title="Pedido não encontrado" action={<Button to="/admin/pedidos">Voltar aos pedidos</Button>} />
+        <EmptyState icon={Hash} title="Pedido não encontrado" action={<Button to="/ialabadmin/pedidos">Voltar aos pedidos</Button>} />
       </Panel>
     )
 
@@ -47,7 +47,7 @@ export default function AdminOrderDetail() {
 
   return (
     <>
-      <Link to="/admin/pedidos" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-500 hover:text-ink-900">
+      <Link to="/ialabadmin/pedidos" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-500 hover:text-ink-900">
         <ArrowLeft className="h-4 w-4" /> Pedidos
       </Link>
       <AdminPageHeader title={`Pedido ${order.number}`} description={`Realizado em ${formatDateTime(order.createdAt)} · ${order.seeded ? 'pedido de demonstração inicial' : 'pedido simulado na loja virtual'}`} actions={<StatusBadge status={order.status} />} />

@@ -20,7 +20,7 @@ npm run preview    # serve o build
 
 | Área | Usuário | Senha |
 |---|---|---|
-| Painel administrativo (`/admin/login`) | `admin` | `Cardoso@2026` |
+| Painel administrativo (`/ialabadmin/login`) | `admin` | `Cardoso@2026` |
 | Área do paciente (`/minha-conta`) | `paciente@demo.test` | `demo1234` |
 
 ## Stack
@@ -34,14 +34,15 @@ Fontes (Fraunces + Plus Jakarta Sans) empacotadas localmente via `@fontsource` �
 
 Links antigos `/categorias/:slug` redirecionam para `/exames?categoria=<slug>`. O botão **Acessar meus resultados** abre o portal oficial do laboratório, configurável em *Painel → Configurações → Redes sociais e links*.
 
-**Admin:** `/admin/login` · `/admin` · `/admin/pedidos` · `/admin/pedidos/:id` · `/admin/exames` · `/admin/categorias` · `/admin/clientes` · `/admin/financeiro` · `/admin/banners` · `/admin/atividades` · `/admin/configuracoes`
+**Admin:** `/ialabadmin/login` · `/ialabadmin` · `/ialabadmin/pedidos` · `/ialabadmin/pedidos/:id` · `/ialabadmin/exames` · `/ialabadmin/categorias` · `/ialabadmin/clientes` · `/ialabadmin/financeiro` · `/ialabadmin/banners` · `/ialabadmin/atividades` · `/ialabadmin/configuracoes`
 
 ## Estrutura
 
 ```
 src/
 ├── data/            ← DADOS INICIAIS EDITÁVEIS (seed)
-│   ├── products.ts      catálogo de exames
+│   ├── products.json    catálogo de exames (textos, preços, cartões, perguntas)
+│   ├── products.ts      monta o catálogo e define quais exames estão publicados
 │   ├── categories.ts    categorias
 │   ├── orders.ts        gerador de pedidos demonstrativos
 │   ├── users.ts         usuários fictícios + credenciais demo
@@ -85,7 +86,7 @@ O script (requer `ffmpeg`) converte para H.264 até 720p com *faststart*, cria u
 
 Loja e painel leem e escrevem no **mesmo store** (`src/store/index.ts`):
 
-- Compra simulada no checkout → pedido aparece em `/admin/pedidos` e nos indicadores.
+- Compra simulada no checkout → pedido aparece em `/ialabadmin/pedidos` e nos indicadores.
 - Alteração de status no admin → atualiza dashboard, histórico e a área do paciente.
 - Preço/descrição/categoria editados → refletem no catálogo, detalhes e carrinho.
 - Exame ou categoria desativados → deixam de aparecer na loja.
@@ -99,11 +100,15 @@ Loja e painel leem e escrevem no **mesmo store** (`src/store/index.ts`):
 - Dados corrompidos ou ausentes são detectados por coleção e restaurados do seed, com aviso ao usuário.
 - CPF é sempre armazenado mascarado (só os 2 últimos dígitos); dados de cartão não são armazenados.
 
-## Substituindo pelos dados reais
+## Publicando exames
 
-1. Edite `src/data/*.ts` (ou use o painel) com os exames, preços, prazos e preparos oficiais.
-2. Em cada exame validado, altere `dataStatus` para `'oficial'` — o aviso de "conteúdo demonstrativo" deixa de aparecer na página do exame.
-3. Confirme horários em `src/data/settings.ts` e remova `hoursNote`.
+Todos os exames entram como **rascunho**: só aparecem para quem está logado no painel (`/ialabadmin`).
+
+1. Revise textos, preço, preparo e prazo em `src/data/products.json`.
+2. Inclua o slug do exame em `PUBLISHED`, em `src/data/products.ts`.
+3. Aumente `DATA_VERSION` em `src/store/seed.ts` e inclua a troca do catálogo no `migrate` de `src/store/index.ts`, para atingir quem já visitou o site.
+
+Publicar pelo painel vale apenas para o navegador em que foi feito.
 
 ## Preparado para backend
 

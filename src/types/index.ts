@@ -20,31 +20,44 @@ export interface Category {
   order: number
 }
 
+/** Cartão informativo da página do exame (jejum, coleta, prazo…). */
+export interface InfoCard {
+  icon: string
+  title: string
+  desc: string
+}
+
+export interface ProductFaq {
+  question: string
+  answer: string
+}
+
 export interface Product {
   id: string
   slug: string
   name: string
   categoryId: string
   shortDescription: string
+  /** Título da seção "O que é o exame". Vazio usa um título padrão. */
+  detailTitle?: string
   description: string
-  purpose: string
-  howItsDone: string
-  preparation: string
   /** Resumo curto exibido nos cards (ex.: "Jejum de 8 horas"). */
   preparationSummary: string
   requiresPreparation: boolean
-  material: string
   resultTime: string
-  importantInfo: string
+  installments?: { count: number; value: number }
+  infoCards?: InfoCard[]
+  faqItems?: ProductFaq[]
+  /** Exames sugeridos no fim da página (ids). */
+  relatedIds?: string[]
   price: number
   /** Preço anterior (opcional) para destacar ofertas demonstrativas. */
   compareAtPrice?: number
-  /** Lista de exames incluídos (check-ups e combos). */
-  includes?: string[]
   tags: string[]
   icon: string
   tone: ArtTone
   imageUrl?: string
+  /** false = rascunho: não aparece na loja. */
   active: boolean
   featured: boolean
   dataStatus: DataStatus

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import type { Category, Product } from '@/types'
+import { useAdminAuth } from './adminAuth'
 import { useStore } from './index'
 
 /** Categorias ativas, ordenadas para exibição pública. */
@@ -16,6 +17,14 @@ export function usePublicProducts(): Product[] {
     const activeCats = new Set(categories.filter((c) => c.active).map((c) => c.id))
     return products.filter((p) => p.active && activeCats.has(p.categoryId))
   }, [products, categories])
+}
+
+/** Páginas de exames: o que está publicado e, para quem está logado no painel, também os rascunhos. */
+export function useShopProducts(): Product[] {
+  const products = useStore((s) => s.products)
+  const published = usePublicProducts()
+  const isAdmin = useAdminAuth((s) => !!s.session)
+  return isAdmin ? products : published
 }
 
 export function useCategoryMap(): Record<string, Category> {

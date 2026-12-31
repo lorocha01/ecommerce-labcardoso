@@ -18,7 +18,7 @@ type Draft = Omit<Banner, 'id' | 'order'>
 const INTERNAL_LINKS = [
   ['/exames', 'Catálogo de exames'],
   ['/categorias/check-ups', 'Check-ups'],
-  ['/categorias/exames-de-sangue', 'Exames de sangue'],
+  ['/categorias/combos', 'Combos'],
   ['/sobre', 'Sobre o laboratório'],
   ['/contato', 'Contato'],
   ['/faq', 'Perguntas frequentes'],

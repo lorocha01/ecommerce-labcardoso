@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FileCheck2, Menu, Phone, ShoppingBag, ShoppingCart, X } from 'lucide-react'
+import { Clock, FileCheck2, Menu, Phone, ShoppingBag, ShoppingCart, X } from 'lucide-react'
 import { useStore } from '@/store'
 import { useCart } from '@/store/hooks'
 import { Logo } from '@/components/ui/Logo'
@@ -174,9 +174,12 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <div className="flex items-center gap-5 text-[13px] text-ink-500">
+            <div className="flex items-center gap-5 text-[13.5px] font-semibold text-ink-800">
+              <span className="hidden items-center gap-1.5 xl:inline-flex">
+                <Clock className="h-4 w-4 text-brand-600" /> {settings.hours}
+              </span>
               <a href={telLink(settings.phone)} className="inline-flex items-center gap-1.5 hover:text-brand-700">
-                <Phone className="h-3.5 w-3.5" /> {settings.phone}
+                <Phone className="h-4 w-4 text-brand-600" /> {settings.phone}
               </a>
               <span className="h-4 w-px bg-ink-200" />
               <span>

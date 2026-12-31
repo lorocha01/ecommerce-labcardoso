@@ -177,7 +177,7 @@ export default function AdminCustomers() {
               <ul className="space-y-2">
                 {selOrders.map((o) => (
                   <li key={o.id}>
-                    <Link to={`/admin/pedidos/${o.id}`} className="block rounded-xl border border-ink-100 p-3.5 transition hover:border-ink-200 hover:shadow-soft">
+                    <Link to={`/ialabadmin/pedidos/${o.id}`} className="block rounded-xl border border-ink-100 p-3.5 transition hover:border-ink-200 hover:shadow-soft">
                       <div className="flex items-center justify-between">
                         <span className="tabular font-bold">{o.number}</span>
                         <span className="tabular font-semibold">{formatCurrency(o.total)}</span>

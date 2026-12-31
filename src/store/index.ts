@@ -361,6 +361,14 @@ export const useStore = create<AppState>()(
         if (fromVersion < 2 && data.settings?.phone === '(16) 3171-1123') {
           data.settings = { ...data.settings, phone: '(16) 99167-5031' }
         }
+        // v3: catálogo antigo (demonstrativo) é substituído pelos novos exames.
+        if (fromVersion < 3) {
+          const seed = createSeedData()
+          Object.assign(data, { products: seed.products, categories: seed.categories, cart: [], favorites: [], viewed: [] })
+          data.banners = data.banners.map((b) =>
+            b.primaryLink === '/exames/check-up-admissional' ? { ...b, primaryText: 'Falar com o laboratório', primaryLink: '/contato' } : b,
+          )
+        }
         return { ...data, version: DATA_VERSION }
       },
     },

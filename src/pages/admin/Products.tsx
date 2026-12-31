@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Copy, ExternalLink, Pencil, Plus, Search, Star, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
-import type { ArtTone, DataStatus, Product } from '@/types'
+import type { ArtTone, Product } from '@/types'
 import { useStore } from '@/store'
 import { useAdminAuth } from '@/store/adminAuth'
 import { AdminPageHeader, DemoNotice, Panel } from '@/components/admin/ui'
@@ -24,22 +24,19 @@ const blank = (categoryId: string): Draft => ({
   categoryId,
   shortDescription: '',
   description: '',
-  purpose: '',
-  howItsDone: '',
-  preparation: '',
+  detailTitle: '',
   preparationSummary: 'Sem preparo específico',
   requiresPreparation: false,
-  material: 'Sangue',
   resultTime: 'Até 2 dias úteis',
-  importantInfo: 'Informação demonstrativa. Confirme as orientações com a equipe do laboratório.',
+  infoCards: [],
+  faqItems: [],
   price: 0,
   compareAtPrice: undefined,
-  includes: [],
   tags: [],
   icon: 'testtube',
   tone: 'red',
   imageUrl: undefined,
-  active: true,
+  active: false,
   featured: false,
   dataStatus: 'demonstrativo',
 })
@@ -71,14 +68,14 @@ export default function AdminProducts() {
     <>
       <AdminPageHeader
         title="Exames"
-        description={`${products.length} exames cadastrados · ${products.filter((p) => p.active).length} ativos · ${products.filter((p) => p.featured).length} em destaque`}
+        description={`${products.length} exames cadastrados · ${products.filter((p) => p.active).length} publicados · ${products.filter((p) => !p.active).length} rascunhos · ${products.filter((p) => p.featured).length} em destaque`}
         actions={
           <Button size="sm" onClick={() => setEditing({ id: null, draft: blank(categories[0]?.id ?? '') })}>
             <Plus className="h-4 w-4" /> Novo exame
           </Button>
         }
       />
-      <DemoNotice className="mb-4">As alterações refletem imediatamente na loja: exames desativados deixam de aparecer no catálogo e o preço é atualizado no carrinho.</DemoNotice>
+      <DemoNotice className="mb-4">As alterações feitas aqui ficam salvas só neste navegador: os visitantes do site não as recebem. Rascunhos não aparecem na loja.</DemoNotice>
 
       <Panel bodyClassName="p-4">
         <div className="grid gap-3 md:grid-cols-[1.6fr_1fr_1fr]">
@@ -96,8 +93,8 @@ export default function AdminProducts() {
           </select>
           <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)} className="field field-sm" aria-label="Situação">
             <option value="">Todas as situações</option>
-            <option value="active">Ativos</option>
-            <option value="inactive">Inativos</option>
+            <option value="active">Publicados</option>
+            <option value="inactive">Rascunhos</option>
             <option value="featured">Em destaque</option>
           </select>
         </div>
@@ -116,7 +113,7 @@ export default function AdminProducts() {
                   <th className="px-3 py-3 text-right font-semibold">Preço</th>
                   <th className="px-3 py-3 font-semibold">Prazo</th>
                   <th className="px-3 py-3 text-center font-semibold">Destaque</th>
-                  <th className="px-3 py-3 text-center font-semibold">Ativo</th>
+                  <th className="px-3 py-3 text-center font-semibold">Publicado</th>
                   <th className="px-5 py-3 text-right font-semibold">Ações</th>
                 </tr>
               </thead>
@@ -129,14 +126,14 @@ export default function AdminProducts() {
                         <div className="min-w-0">
                           <p className="truncate font-semibold text-ink-900">{p.name}</p>
                           <p className="text-xs text-ink-400">
-                            {p.dataStatus === 'oficial' ? <span className="font-semibold text-emerald-700">Oficial</span> : 'Demonstrativo'} · atualizado {formatDate(p.updatedAt)}
+                            {p.active ? <span className="font-semibold text-emerald-700">Publicado</span> : <span className="font-semibold text-amber-700">Rascunho</span>} · atualizado {formatDate(p.updatedAt)}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="px-3 py-3 text-ink-600">{catName(p.categoryId)}</td>
                     <td className="px-3 py-3 text-right">
-                      <PriceCell product={p} onSave={(price) => (updateProduct(p.id, { price }, actor), toast.success('Preço atualizado na loja.'))} />
+                      <PriceCell product={p} onSave={(price) => (updateProduct(p.id, { price, installments: p.installments && { ...p.installments, value: Math.round((price / p.installments.count) * 100) / 100 } }, actor), toast.success('Preço atualizado na loja.'))} />
                     </td>
                     <td className="px-3 py-3 text-ink-600">{p.resultTime}</td>
                     <td className="px-3 py-3 text-center">
@@ -145,7 +142,7 @@ export default function AdminProducts() {
                       </button>
                     </td>
                     <td className="px-3 py-3 text-center">
-                      <Switch size="sm" checked={p.active} onChange={(v) => (updateProduct(p.id, { active: v }, actor), toast(v ? 'Exame ativado — visível na loja.' : 'Exame desativado — oculto da loja.'))} label="Ativar exame" />
+                      <Switch size="sm" checked={p.active} onChange={(v) => (updateProduct(p.id, { active: v }, actor), toast(v ? 'Exame publicado neste navegador.' : 'Exame voltou para rascunho.'))} label="Publicar exame" />
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-1">
@@ -245,13 +242,35 @@ function PriceCell({ product, onSave }: { product: Product; onSave: (v: number) 
   )
 }
 
+/** Lista editável (cartões e perguntas). */
+function ListEditor<T>({ title, addLabel, items, blank, onChange, children }: { title: string; addLabel: string; items: T[]; blank: T; onChange: (v: T[]) => void; children: (item: T, change: (v: T) => void, index: number) => React.ReactNode }) {
+  return (
+    <fieldset>
+      <legend className="field-label">{title}</legend>
+      <div className="space-y-3">
+        {items.map((item, i) => (
+          <div key={i} className="flex items-start gap-2 rounded-xl bg-ink-50 p-3">
+            <div className="min-w-0 flex-1">{children(item, (v) => onChange(items.map((x, k) => (k === i ? v : x))), i)}</div>
+            <button type="button" onClick={() => onChange(items.filter((_, k) => k !== i))} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-ink-500 hover:bg-brand-50 hover:text-brand-700" aria-label={`Remover item ${i + 1}`}>
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+        ))}
+        <Button size="sm" variant="secondary" onClick={() => onChange([...items, blank])}>
+          <Plus className="h-4 w-4" /> {addLabel}
+        </Button>
+      </div>
+    </fieldset>
+  )
+}
+
 function ProductForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNew: boolean; onClose: () => void; onSave: (d: Draft) => void }) {
   const categories = useStore((s) => s.categories)
   const [d, setD] = useState<Draft>(initial)
   const [priceText, setPriceText] = useState(initial.price ? initial.price.toFixed(2).replace('.', ',') : '')
   const [compareText, setCompareText] = useState(initial.compareAtPrice ? initial.compareAtPrice.toFixed(2).replace('.', ',') : '')
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [tab, setTab] = useState<'geral' | 'clinico' | 'visual'>('geral')
+  const [tab, setTab] = useState<'geral' | 'pagina' | 'visual'>('geral')
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }))
   const parse = (t: string) => Number(t.replace(/\./g, '').replace(',', '.'))
 
@@ -269,7 +288,7 @@ function ProductForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNe
       setTab(e.name || e.categoryId || e.price || e.compare || e.shortDescription ? 'geral' : tab)
       return
     }
-    onSave({ ...d, name: d.name.trim(), slug: d.slug ? slugify(d.slug) : '', price: Math.round(price * 100) / 100, compareAtPrice: compare ? Math.round(compare * 100) / 100 : undefined })
+    onSave({ ...d, name: d.name.trim(), slug: d.slug ? slugify(d.slug) : '', price: Math.round(price * 100) / 100, installments: d.installments && d.installments.count > 1 ? { count: d.installments.count, value: Math.round((price / d.installments.count) * 100) / 100 } : undefined, compareAtPrice: compare ? Math.round(compare * 100) / 100 : undefined })
   }
 
   return (
@@ -278,7 +297,7 @@ function ProductForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNe
       onClose={onClose}
       size="lg"
       title={isNew ? 'Novo exame' : 'Editar exame'}
-      description="Os campos clínicos só devem ser marcados como oficiais quando fornecidos pelo laboratório."
+      description="Rascunhos só aparecem para quem está logado no painel."
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
@@ -292,7 +311,7 @@ function ProductForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNe
         {(
           [
             ['geral', 'Dados gerais'],
-            ['clinico', 'Informações clínicas'],
+            ['pagina', 'Página do exame'],
             ['visual', 'Imagem e destaque'],
           ] as const
         ).map(([k, l]) => (
@@ -316,43 +335,50 @@ function ProductForm({ initial, isNew, onClose, onSave }: { initial: Draft; isNe
           <Input label="Identificador na URL (opcional)" name="slug" value={d.slug} onChange={(e) => set('slug', e.target.value)} hint={isNew ? 'Gerado a partir do nome se vazio.' : 'Alterar o identificador muda o link do exame.'} disabled={!isNew} />
           <Input label="Preço (R$)" name="price" inputMode="decimal" value={priceText} onChange={(e) => setPriceText(e.target.value.replace(/[^\d,.]/g, ''))} error={errors.price} placeholder="0,00" required />
           <Input label="Preço anterior (opcional)" name="compare" inputMode="decimal" value={compareText} onChange={(e) => setCompareText(e.target.value.replace(/[^\d,.]/g, ''))} error={errors.compare} placeholder="Para exibir desconto" />
+          <Input label="Parcelas (opcional)" name="installments" inputMode="numeric" value={d.installments ? String(d.installments.count) : ''} onChange={(e) => {
+            const count = Number(e.target.value.replace(/\D/g, ''))
+            set('installments', count ? { count, value: 0 } : undefined)
+          }} placeholder="Ex.: 3" hint="O valor da parcela é calculado pelo preço." />
           <Textarea wrapClassName="sm:col-span-2" label="Breve descrição (cards)" name="shortDescription" rows={2} value={d.shortDescription} onChange={(e) => set('shortDescription', e.target.value)} error={errors.shortDescription} />
           <Textarea wrapClassName="sm:col-span-2" label="Descrição completa" name="description" rows={3} value={d.description} onChange={(e) => set('description', e.target.value)} />
           <Input wrapClassName="sm:col-span-2" label="Palavras-chave para busca" name="tags" value={d.tags.join(', ')} onChange={(e) => set('tags', e.target.value.split(',').map((t) => t.trim()).filter(Boolean))} hint="Separe por vírgula. Ex.: anemia, sangue, rotina" />
           <div className="flex items-center justify-between rounded-xl bg-ink-50 p-3.5 sm:col-span-2">
             <span>
-              <span className="block text-sm font-semibold">Exame ativo</span>
-              <span className="text-xs text-ink-500">Exames inativos não aparecem na loja.</span>
+              <span className="block text-sm font-semibold">Publicado</span>
+              <span className="text-xs text-ink-500">Desligado, o exame fica como rascunho e não aparece na loja.</span>
             </span>
-            <Switch checked={d.active} onChange={(v) => set('active', v)} label="Exame ativo" />
+            <Switch checked={d.active} onChange={(v) => set('active', v)} label="Publicado" />
           </div>
         </div>
       )}
 
-      {tab === 'clinico' && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Textarea wrapClassName="sm:col-span-2" label="Finalidade — para que serve?" name="purpose" rows={2} value={d.purpose} onChange={(e) => set('purpose', e.target.value)} />
-          <Textarea wrapClassName="sm:col-span-2" label="Como é realizado?" name="howItsDone" rows={2} value={d.howItsDone} onChange={(e) => set('howItsDone', e.target.value)} />
-          <Textarea wrapClassName="sm:col-span-2" label="Informações sobre o preparo" name="preparation" rows={2} value={d.preparation} onChange={(e) => set('preparation', e.target.value)} />
-          <Input label="Resumo do preparo (cards)" name="preparationSummary" value={d.preparationSummary} onChange={(e) => set('preparationSummary', e.target.value)} />
-          <div className="flex items-end">
-            <label className="flex h-12 w-full cursor-pointer items-center gap-2.5 rounded-xl bg-ink-50 px-3.5 text-sm font-semibold">
+      {tab === 'pagina' && (
+        <div className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input wrapClassName="sm:col-span-2" label="Título da explicação" name="detailTitle" value={d.detailTitle ?? ''} onChange={(e) => set('detailTitle', e.target.value)} placeholder="O que é o exame…?" />
+            <Input label="Resumo do preparo (carrinho)" name="preparationSummary" value={d.preparationSummary} onChange={(e) => set('preparationSummary', e.target.value)} />
+            <Input label="Prazo do resultado" name="resultTime" value={d.resultTime} onChange={(e) => set('resultTime', e.target.value)} />
+            <label className="flex h-12 cursor-pointer items-center gap-2.5 rounded-xl bg-ink-50 px-3.5 text-sm font-semibold sm:col-span-2">
               <input type="checkbox" checked={d.requiresPreparation} onChange={(e) => set('requiresPreparation', e.target.checked)} className="h-4 w-4 accent-brand-600" /> Exige preparo
             </label>
           </div>
-          <Input label="Material coletado" name="material" value={d.material} onChange={(e) => set('material', e.target.value)} list="materials" />
-          <datalist id="materials">
-            {['Sangue', 'Urina', 'Fezes', 'Sangue e urina', 'Saliva', 'Secreção'].map((m) => (
-              <option key={m} value={m} />
-            ))}
-          </datalist>
-          <Input label="Prazo estimado de resultado" name="resultTime" value={d.resultTime} onChange={(e) => set('resultTime', e.target.value)} />
-          <Input wrapClassName="sm:col-span-2" label="Exames incluídos (check-ups)" name="includes" value={(d.includes ?? []).join(', ')} onChange={(e) => set('includes', e.target.value.split(',').map((t) => t.trim()).filter(Boolean))} hint="Separe por vírgula. Deixe vazio para exames individuais." />
-          <Textarea wrapClassName="sm:col-span-2" label="Informações importantes" name="importantInfo" rows={2} value={d.importantInfo} onChange={(e) => set('importantInfo', e.target.value)} />
-          <Select wrapClassName="sm:col-span-2" label="Origem das informações" name="dataStatus" value={d.dataStatus} onChange={(e) => set('dataStatus', e.target.value as DataStatus)}>
-            <option value="demonstrativo">Demonstrativo — exibe aviso na página do exame</option>
-            <option value="oficial">Oficial — validado pelo laboratório</option>
-          </Select>
+          <ListEditor title="Cartões informativos" addLabel="Adicionar cartão" items={d.infoCards ?? []} blank={{ icon: '📋', title: '', desc: '' }} onChange={(v) => set('infoCards', v)}>
+            {(c, change, i) => (
+              <div className="grid gap-2 sm:grid-cols-[72px_1fr_1.4fr]">
+                <input value={c.icon} onChange={(e) => change({ ...c, icon: e.target.value })} className="field field-sm text-center" aria-label={`Ícone do cartão ${i + 1}`} />
+                <input value={c.title} onChange={(e) => change({ ...c, title: e.target.value })} className="field field-sm" placeholder="Título" aria-label={`Título do cartão ${i + 1}`} />
+                <input value={c.desc} onChange={(e) => change({ ...c, desc: e.target.value })} className="field field-sm" placeholder="Descrição" aria-label={`Descrição do cartão ${i + 1}`} />
+              </div>
+            )}
+          </ListEditor>
+          <ListEditor title="Perguntas frequentes" addLabel="Adicionar pergunta" items={d.faqItems ?? []} blank={{ question: '', answer: '' }} onChange={(v) => set('faqItems', v)}>
+            {(q, change, i) => (
+              <div className="space-y-2">
+                <input value={q.question} onChange={(e) => change({ ...q, question: e.target.value })} className="field field-sm" placeholder="Pergunta" aria-label={`Pergunta ${i + 1}`} />
+                <textarea value={q.answer} onChange={(e) => change({ ...q, answer: e.target.value })} rows={3} className="field h-auto py-2 text-sm" placeholder="Resposta" aria-label={`Resposta ${i + 1}`} />
+              </div>
+            )}
+          </ListEditor>
         </div>
       )}
 
